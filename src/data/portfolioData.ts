@@ -1351,7 +1351,7 @@ export const portfolioData: Project[] = [
     imgWidth: 1280,
     imgHeight: 800,
     imgMobile: 'portfolio/therapy-booking-site-cover_mobile.webp',
-    imgMobileWidth: 1080,
+    imgMobileWidth: 768,
     demoUrl: 'https://www.alchemywithmafy.com/',
     contactCta: 'hire',
     relatedServices: [],
