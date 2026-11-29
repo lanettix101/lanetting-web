@@ -16,6 +16,6 @@ export const contactInfo = {
     github: 'https://github.com/lanettix101',
     instagram: 'https://instagram.com/lanetting_',
     telegram: 'https://t.me/luiggilr',
-    linkedin: 'https://www.linkedin.com/in/luis-lanetti/',
+    linkedin: 'https://www.linkedin.com/in/antonio-lanetti/',
   },
 } as const;
