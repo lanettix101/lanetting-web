@@ -99,7 +99,7 @@ export const portfolioData: Project[] = [
     imgWidth: 3072,
     imgMobile: 'portfolio/landing-con-k-cover_mobile.webp',
     imgMobileWidth: 1439,
-    demoUrl: 'https://veronikaconk.vercel.app',
+    demoUrl: 'https://veronikaconk.me/',
     contactCta: 'hire',
     relatedServices: [],
     featured: true,
