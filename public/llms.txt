@@ -29,6 +29,7 @@ Luis Antonio Lanetti Rodríguez es ingeniero de software con experiencia en el d
 - creative-pricing-calculator: Calculadora de precios para arreglos florales (web y Flutter).
 - prize-wheel-promo: Ruleta de sorteos con premios ponderados y gestión en vivo.
 - ai-visual-object-detection: Plataforma de visión por IA con detección, segmentación, RAG y multi-agente.
+- link2media-bot: Descargador bajo demanda de Instagram y TikTok con entrega y compresión en Telegram.
 
 ## Stack principal
 React 19, TypeScript, Tailwind CSS, Vite, Node.js, Python, Flutter, PostgreSQL, Redis, LangGraph, Leaflet, Turf.js.

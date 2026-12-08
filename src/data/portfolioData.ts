@@ -153,8 +153,8 @@ export const portfolioData: Project[] = [
     imgMobileWidth: 1439,
     githubUrl: 'https://github.com/lanettix101/instagram-telegram-bot',
     relatedServices: [],
-    featured: true,
-    order: 4,
+    featured: false,
+    order: 8,
     workflow: {
       title: {
         es: 'Flujo de monitoreo y entrega',
@@ -385,8 +385,8 @@ export const portfolioData: Project[] = [
     demoUrl: 'https://catastro-app.vercel.app/',
     contactCta: 'license',
     relatedServices: [],
-    featured: true,
-    order: 5,
+    featured: false,
+    order: 7,
     workflow: {
       title: {
         es: 'Del levantamiento al informe',
@@ -500,7 +500,7 @@ export const portfolioData: Project[] = [
     contactCta: 'hire',
     relatedServices: [],
     featured: true,
-    order: 4,
+    order: 5,
     workflow: {
       title: {
         es: 'Flujo de la simulación',
@@ -619,7 +619,7 @@ export const portfolioData: Project[] = [
     contactCta: 'hire',
     relatedServices: [],
     featured: true,
-    order: 6,
+    order: 9,
     workflow: {
       title: {
         es: 'Flujo editorial',
@@ -749,7 +749,7 @@ export const portfolioData: Project[] = [
     contactCta: 'hire',
     relatedServices: [],
     featured: false,
-    order: 7,
+    order: 11,
     workflow: {
       title: {
         es: 'Flujo del cálculo',
@@ -862,7 +862,7 @@ export const portfolioData: Project[] = [
     contactCta: 'hire',
     relatedServices: [],
     featured: false,
-    order: 8,
+    order: 10,
     workflow: {
       title: {
         es: 'Flujo del sorteo',
@@ -1356,6 +1356,137 @@ export const portfolioData: Project[] = [
     contactCta: 'hire',
     relatedServices: [],
     featured: true,
-    order: 7,
+    order: 6,
+  },
+  { //link2media-bot
+    slug: 'link2media-bot',
+    title: {
+      es: 'Link2Media: descargador multimedia bajo demanda',
+      en: 'Link2Media: On-Demand Media Downloader',
+    },
+    category: {
+      es: 'Media & automatización',
+      en: 'Media & Automation',
+    },
+    summary: {
+      es: 'Bot de Telegram autoalojado que convierte un enlace de Instagram o TikTok en los archivos originales (fotos, carruseles y videos y los entrega en el chat con compresión automática cuando superan el límite de 50 MB de la Bot API.',
+      en: 'Self-hosted Telegram bot that turns an Instagram or TikTok link into the original files — photos, carousels and videos — and delivers them to the chat, compressing automatically when they exceed the 50 MB Bot API limit.',
+    },
+    challenge: {
+      es: 'Un solo enlace esconde tres problemas distintos: Instagram sirve el material a través de una sesión iniciada y un CDN, TikTok mezcla videos, publicaciones de fotos y enlaces cortos, y Telegram rechaza archivos de más de 50 MB y limita a 10 los elementos de un grupo. Entregar los archivos originales de forma consistente obliga a resolver los tres sin dejar archivos temporales ni bloquear el bot frente al servidor.',
+      en: 'A single link hides three different problems: Instagram serves media through a logged-in session and a CDN, TikTok mixes videos, photo posts and short links, and Telegram refuses files over 50 MB while capping a media group at 10 items. Delivering the original files consistently means solving all three without leaking temp files or blocking the bot.',
+    },
+    solution: {
+      es: 'Un pipeline modular: extrae y normaliza el enlace, lo entrega al descargador de la plataforma (instaloader para Instagram, yt-dlp para TikTok), comprueba el tamaño y comprime solo lo que supera el límite, y entrega fotos como documento, videos como video nativos y carruseles en grupos de 10 con captions seguros en UTF-16. Las descargas corren de una en una, los archivos temporales se borran en un finally y las sesiones de Instagram rotan con un cooldown de 15 minutos. La descarga del CDN de Instagram usa una petición anónima con las cookies de la sesión: reutilizar la sesión completa enviaba el Host de la API al CDN y devolvía 404.',
+      en: 'A modular pipeline: extract and normalize the link, hand it to the platform downloader (instaloader for Instagram, yt-dlp for TikTok), check the size and compress only what exceeds the limit, then deliver photos as documents, videos as video and carousels in 10-item groups with UTF-16-safe captions. Downloads run one at a time, temp files are deleted in a finally block, and Instagram sessions rotate with a 15-minute cooldown. Instagram CDN downloads use an anonymous request carrying only the session cookies: reusing the full session sent the API Host header to the CDN and returned 404.',
+    },
+    benefits: {
+      es: [
+        'Entra un enlace y salen los archivos originales: posts, carruseles y reels de Instagram; videos y posts de fotos de TikTok.',
+        'Las fotos y los elementos de carrusel llegan como documentos, así Telegram no los recomprime.',
+        'Los archivos de más de 50 MB se comprimen para que pasen y el caption avisa de la compresión.',
+        'Los carruseles largos se parten en grupos de 10 con el caption solo en el primer elemento.',
+        'Los archivos temporales se borran tanto al terminar como al fallar; solo se procesa una descarga a la vez.',
+        '`/status` informa el uptime del host y una medición real de velocidad; el servicio se reinicia si falla.',
+      ],
+      en: [
+        'One link in, original files out: Instagram posts, carousels and reels; TikTok videos and photo posts.',
+        'Photos and carousel items arrive as documents, so Telegram does not recompress them.',
+        'Files above 50 MB are compressed to fit and the caption states that compression was applied.',
+        'Long carousels are split into groups of 10 with the caption on the first item only.',
+        'Temp files are removed on success and on failure; only one download runs at a time.',
+        '`/status` reports host uptime and a live download-speed sample; the service restarts on failure.',
+      ],
+    },
+    stack: {
+      es: 'Python 3.12 · python-telegram-bot 22 · instaloader · yt-dlp · httpx · Pillow · imageio-ffmpeg · pytest',
+      en: 'Python 3.12 · python-telegram-bot 22 · instaloader · yt-dlp · httpx · Pillow · imageio-ffmpeg · pytest',
+    },
+    img: 'portfolio/link2media-bot-cover.webp',
+    imgWidth: 2688,
+    imgHeight: 1512,
+    imgMobile: 'portfolio/link2media-bot-cover_mobile.webp',
+    imgMobileWidth: 1536,
+    githubUrl: 'https://github.com/lanettix101/link2media-pybot',
+    contactCta: 'hire',
+    relatedServices: [],
+    featured: true,
+    order: 4,
+    workflow: {
+      title: {
+        es: 'Flujo de enlace a archivo',
+        en: 'Link-to-file delivery flow',
+      },
+      caption: {
+        es: 'Solo cambia el descargador según la plataforma; la normalización, el control de tamaño, la compresión y la entrega son comunes.',
+        en: 'Only the downloader changes per platform; normalization, size check, compression and delivery are shared.',
+      },
+      nodes: [
+        {
+          id: 'links',
+          kind: 'terminal',
+          col: 1,
+          row: 1,
+          label: { es: 'Enlaces IG / TT', en: 'IG / TT links' },
+          detail: { es: '1-5 por mensaje', en: '1-5 per message' },
+        },
+        {
+          id: 'normalize',
+          kind: 'step',
+          col: 1,
+          row: 2,
+          label: { es: 'Normaliza el enlace', en: 'Normalize the link' },
+          detail: { es: 'posts · reels · enlaces cortos', en: 'posts · reels · short links' },
+        },
+        {
+          id: 'download',
+          kind: 'step',
+          col: 1,
+          row: 3,
+          label: { es: 'Descarga por plataforma', en: 'Platform downloader' },
+          detail: { es: 'instaloader · yt-dlp', en: 'instaloader · yt-dlp' },
+        },
+        {
+          id: 'size',
+          kind: 'decision',
+          col: 1,
+          row: 4,
+          label: { es: '¿Supera 50 MB?', en: 'Over 50 MB?' },
+        },
+        {
+          id: 'compress',
+          kind: 'step',
+          col: 2,
+          row: 3,
+          label: { es: 'Comprime', en: 'Compress' },
+          detail: { es: 'ffmpeg · JPEG', en: 'ffmpeg · JPEG' },
+        },
+        {
+          id: 'deliver',
+          kind: 'terminal',
+          col: 2,
+          row: 4,
+          label: { es: 'Entrega en Telegram', en: 'Deliver to Telegram' },
+          detail: { es: 'documento · video · galería de 10', en: 'document · video · 10-item groups' },
+        },
+        {
+          id: 'cleanup',
+          kind: 'terminal',
+          col: 2,
+          row: 5,
+          label: { es: 'Borra archivos temporales', en: 'Deletes temp files' },
+          detail: { es: 'incluso si falla', en: 'even on failure' },
+        },
+      ],
+      edges: [
+        { from: 'links', to: 'normalize' },
+        { from: 'normalize', to: 'download' },
+        { from: 'download', to: 'size' },
+        { from: 'size', to: 'compress', label: { es: 'sí', en: 'yes' }, tone: 'positive' },
+        { from: 'compress', to: 'deliver' },
+        { from: 'size', to: 'deliver', label: { es: 'no', en: 'no' }, tone: 'muted' },
+        { from: 'deliver', to: 'cleanup' },
+      ],
+    },
   },
 ];
