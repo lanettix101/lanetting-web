@@ -1,6 +1,11 @@
 import { useEffect } from 'react';
-import { SITE_URL, contactInfo } from '../data/contactInfo';
-import type { Lang } from '../data/seoData';
+import {
+  resolveDocumentMeta,
+  type DocumentMeta,
+  type ResolvedMetadata,
+} from '../lib/seo';
+
+export type { DocumentMeta } from '../lib/seo';
 
 function upsertMeta(key: 'name' | 'property', keyValue: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${key}="${keyValue}"]`);
@@ -26,66 +31,102 @@ function upsertCanonical(href: string) {
   el.href = href;
 }
 
-export interface DocumentMeta {
-  title: string;
-  metaDescription: string;
-  path: string;
-  lang?: Lang;
-  keywords?: string;
-  noindex?: boolean;
-  ogImage?: string;
-  ogImageWidth?: number;
-  ogImageHeight?: number;
+function upsertJsonLd(value: Record<string, unknown> | null) {
+  let el = document.head.querySelector<HTMLScriptElement>(
+    'script[type="application/ld+json"]',
+  );
+
+  if (!value) {
+    el?.remove();
+    return;
+  }
+
+  if (!el) {
+    el = document.createElement('script');
+    el.type = 'application/ld+json';
+    document.head.appendChild(el);
+  }
+
+  el.textContent = JSON.stringify(value);
 }
 
-export function useDocumentMeta({
-  title,
-  metaDescription,
-  path,
-  lang = 'en',
-  keywords,
-  noindex = false,
-  ogImage,
-  ogImageWidth,
-  ogImageHeight,
-}: DocumentMeta) {
+function applyMetadata(resolved: ResolvedMetadata) {
+  document.title = resolved.title;
+  document.documentElement.lang = resolved.lang;
+  upsertCanonical(resolved.canonical);
+  upsertMeta('name', 'robots', resolved.robots);
+  upsertMeta('name', 'description', resolved.description);
+  upsertMeta('name', 'author', 'Eng. Luis Antonio Lanetti R.');
+
+  if (resolved.keywords) {
+    upsertMeta('name', 'keywords', resolved.keywords);
+  } else {
+    removeMeta('name', 'keywords');
+  }
+
+  upsertMeta('property', 'og:type', resolved.ogType);
+  upsertMeta('property', 'og:site_name', resolved.ogSiteName);
+  upsertMeta('property', 'og:title', resolved.title);
+  upsertMeta('property', 'og:description', resolved.description);
+  upsertMeta('property', 'og:url', resolved.canonical);
+  upsertMeta('property', 'og:locale', resolved.locale);
+  upsertMeta('property', 'og:image', resolved.ogImage);
+  upsertMeta('property', 'og:image:type', resolved.ogImageType);
+  upsertMeta('property', 'og:image:width', String(resolved.ogImageWidth));
+  upsertMeta('property', 'og:image:height', String(resolved.ogImageHeight));
+  upsertMeta('name', 'twitter:card', 'summary_large_image');
+  upsertMeta('name', 'twitter:title', resolved.title);
+  upsertMeta('name', 'twitter:description', resolved.description);
+  upsertMeta('name', 'twitter:url', resolved.canonical);
+  upsertMeta('name', 'twitter:image', resolved.ogImage);
+  upsertJsonLd(resolved.structuredData);
+}
+
+export function useDocumentMeta(meta: DocumentMeta) {
+  const {
+    title,
+    metaDescription,
+    path,
+    lang = 'en',
+    keywords,
+    noindex = false,
+    ogImage,
+    ogImageWidth,
+    ogImageHeight,
+    kind,
+    subject,
+    breadcrumbs,
+  } = meta;
+
   useEffect(() => {
-    const fullTitle = `${title} | ${contactInfo.shortName}`;
-    const canonical = `${SITE_URL}${path}`;
-    const locale = lang === 'es' ? 'es_VE' : 'en_US';
-
-    document.title = fullTitle;
-    document.documentElement.lang = lang;
-    upsertCanonical(canonical);
-    upsertMeta('name', 'robots', noindex ? 'noindex, follow' : 'index, follow');
-    upsertMeta('name', 'description', metaDescription);
-    if (keywords) {
-      upsertMeta('name', 'keywords', keywords);
-    }
-    upsertMeta('property', 'og:title', fullTitle);
-    upsertMeta('property', 'og:description', metaDescription);
-    upsertMeta('property', 'og:url', canonical);
-    upsertMeta('property', 'og:locale', locale);
-    upsertMeta('name', 'twitter:title', fullTitle);
-    upsertMeta('name', 'twitter:description', metaDescription);
-    upsertMeta('name', 'twitter:url', canonical);
-
-    if (ogImage) {
-      const absoluteImage = ogImage.startsWith('http') ? ogImage : `${SITE_URL}/${ogImage}`;
-      upsertMeta('property', 'og:image', absoluteImage);
-      upsertMeta('name', 'twitter:image', absoluteImage);
-      if (ogImageWidth && ogImageHeight) {
-        upsertMeta('property', 'og:image:width', String(ogImageWidth));
-        upsertMeta('property', 'og:image:height', String(ogImageHeight));
-      } else {
-        removeMeta('property', 'og:image:width');
-        removeMeta('property', 'og:image:height');
-      }
-    } else {
-      removeMeta('property', 'og:image');
-      removeMeta('property', 'og:image:width');
-      removeMeta('property', 'og:image:height');
-      removeMeta('name', 'twitter:image');
-    }
-  }, [title, metaDescription, path, lang, keywords, noindex, ogImage, ogImageWidth, ogImageHeight]);
+    applyMetadata(
+      resolveDocumentMeta({
+        title,
+        metaDescription,
+        path,
+        lang,
+        keywords,
+        noindex,
+        ogImage,
+        ogImageWidth,
+        ogImageHeight,
+        kind,
+        subject,
+        breadcrumbs,
+      }),
+    );
+  }, [
+    title,
+    metaDescription,
+    path,
+    lang,
+    keywords,
+    noindex,
+    ogImage,
+    ogImageWidth,
+    ogImageHeight,
+    kind,
+    subject,
+    breadcrumbs,
+  ]);
 }

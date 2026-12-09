@@ -3,16 +3,12 @@ import { ArrowLeft, Terminal } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useScrollToTop } from '../hooks/useScrollToTop';
 import { useLanguage } from '../i18n/LanguageContext';
+import { notFoundMeta } from '../lib/routeMeta';
 
 export default function NotFound() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
-  useDocumentMeta({
-    title: t.notFound.title,
-    metaDescription: t.notFound.desc,
-    path: '/404',
-    noindex: true,
-  });
+  useDocumentMeta(notFoundMeta(language));
 
   useScrollToTop();
 

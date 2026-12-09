@@ -3,17 +3,13 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useScrollToTop } from '../hooks/useScrollToTop';
 import { useLanguage } from '../i18n/LanguageContext';
 import { legal } from '../content/legal';
+import { termsMeta } from '../lib/routeMeta';
 
 export default function Terms() {
   const { language } = useLanguage();
   const doc = legal.terms;
 
-  useDocumentMeta({
-    title: doc.title[language],
-    metaDescription: doc.description[language],
-    path: '/terms',
-  });
-
+  useDocumentMeta(termsMeta(language));
   useScrollToTop();
 
   return <LegalDocument doc={doc} />;

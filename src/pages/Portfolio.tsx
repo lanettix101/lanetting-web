@@ -6,6 +6,7 @@ import { getSortedProjects } from '../data/projectRelations';
 import { portfolioCardSizes } from '../data/serviceImages';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useScrollToTop } from '../hooks/useScrollToTop';
+import { portfolioMeta } from '../lib/routeMeta';
 
 export default function Portfolio() {
   const { language } = useLanguage();
@@ -13,13 +14,7 @@ export default function Portfolio() {
   const projects = getSortedProjects();
 
   useScrollToTop();
-
-  useDocumentMeta({
-    title: pt.title,
-    metaDescription: pt.metaDescription,
-    path: '/portfolio',
-    lang: language,
-  });
+  useDocumentMeta(portfolioMeta(language));
 
   return (
     <section className="py-12 md:py-16">
@@ -27,6 +22,7 @@ export default function Portfolio() {
         <div className="flex flex-col items-center text-center mb-10 gap-4">
           <div className="max-w-2xl flex flex-col items-center">
             <ConsoleHeading
+              as="h1"
               command={pt.command}
               text={pt.title}
               className="text-xl sm:text-2xl md:text-4xl font-bold text-brand-primary mb-4 text-center"

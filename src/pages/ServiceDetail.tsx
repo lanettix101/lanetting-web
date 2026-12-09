@@ -17,6 +17,7 @@ import ConsoleHeading from '../components/ui/ConsoleHeading';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useScrollToTop } from '../hooks/useScrollToTop';
+import { serviceMeta, notFoundMeta } from '../lib/routeMeta';
 import { servicesData } from '../data/servicesData';
 import { serviceImageSrcSet, serviceDetailSizes } from '../data/serviceImages';
 
@@ -50,14 +51,8 @@ export default function ServiceDetail() {
     return { service: current, prevService: prev, nextService: next };
   }, [id]);
 
-  useDocumentMeta({
-    title: service ? (service.title[language] || service.title.en) : t.serviceDetail.notFoundTitle,
-    metaDescription: service
-      ? (service.shortDesc[language] || service.shortDesc.en)
-      : t.serviceDetail.notFoundDesc,
-    path: service ? `/service/${service.slug}` : '/',
-    noindex: !service,
-  });
+  const seo = service ? serviceMeta(service.slug, language) : undefined;
+  useDocumentMeta(seo ?? notFoundMeta(language));
 
   if (!service) {
     return (

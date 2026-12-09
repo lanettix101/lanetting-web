@@ -8,7 +8,7 @@ import Platforms from '../components/sections/Platforms';
 import Contact from '../components/sections/Contact';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useScrollToTop } from '../hooks/useScrollToTop';
-import { getSEOByPath } from '../data/seoData';
+import { homeMeta } from '../lib/routeMeta';
 
 const FeaturedProjectsCarousel = lazy(() => import('../components/sections/FeaturedProjectsCarousel'));
 
@@ -34,18 +34,7 @@ export default function Home() {
   const location = useLocation();
   const { language, t } = useLanguage();
 
-  const seo = getSEOByPath('/');
-
-  useDocumentMeta({
-    title: seo?.title[language] || 'Full-Stack Software Engineer',
-    metaDescription: seo?.description[language] || '',
-    keywords: seo?.keywords[language],
-    path: '/',
-    lang: language,
-    ogImage: 'thumbnail.webp',
-    ogImageWidth: 900,
-    ogImageHeight: 1124,
-  });
+  useDocumentMeta(homeMeta(language));
 
   useScrollToTop();
 

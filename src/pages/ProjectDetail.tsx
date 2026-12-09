@@ -8,9 +8,9 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { portfolioTranslations } from '../i18n/portfolioTranslations';
 import { getProjectBySlug, getServiceById, getServiceIdsForProject } from '../data/projectRelations';
 import { preloadPortfolio } from '../lib/routePreload';
-import { projectSEO } from '../data/seoData';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useScrollToTop } from '../hooks/useScrollToTop';
+import { projectMeta, notFoundMeta } from '../lib/routeMeta';
 import NotFound from './NotFound';
 
 export default function ProjectDetail() {
@@ -25,26 +25,8 @@ export default function ProjectDetail() {
     .map((id) => getServiceById(id))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
-  const seo = project ? projectSEO({
-    slug: project.slug,
-    title: project.title,
-    summary: project.summary,
-    img: project.img,
-    imgWidth: project.imgWidth,
-    imgHeight: project.imgHeight,
-  }) : undefined;
-
-  useDocumentMeta({
-    title: seo ? seo.title[language] : pt.detail.notFoundTitle,
-    metaDescription: seo ? seo.description[language] : pt.detail.notFoundDesc,
-    keywords: seo ? seo.keywords[language] : undefined,
-    path: project ? `/portfolio/${project.slug}` : '/portfolio',
-    lang: language,
-    noindex: !project,
-    ogImage: project?.img,
-    ogImageWidth: project?.imgWidth,
-    ogImageHeight: project?.imgHeight,
-  });
+  const seo = project ? projectMeta(project.slug, language) : undefined;
+  useDocumentMeta(seo ?? notFoundMeta(language));
 
   if (!project) return <NotFound />;
 
