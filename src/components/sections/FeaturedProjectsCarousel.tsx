@@ -15,6 +15,7 @@ import { preloadProjectDetail } from '../../lib/routePreload';
 import {
   heroPinnedSrcSet,
   projectHeroSizes,
+  useImageLoaded,
   COVER_SMALL_MEDIA,
   COVER_PINNED_MOBILE_WIDTH,
   COVER_PINNED_DESKTOP_WIDTH,
@@ -32,13 +33,17 @@ interface FeaturedProjectsCarouselProps {
 function ProjectImage({
   project,
   onLoad,
+  onError,
   imgRef,
   className,
+  loaded,
 }: {
   project: Project;
   onLoad?: () => void;
+  onError?: () => void;
   imgRef?: Ref<HTMLImageElement>;
   className: string;
+  loaded: boolean;
 }) {
   return (
     <picture className="absolute inset-0 block">
@@ -55,11 +60,12 @@ function ProjectImage({
         srcSet={heroPinnedSrcSet(project.img, project.imgWidth, COVER_PINNED_DESKTOP_WIDTH)}
         sizes={projectHeroSizes}
         alt=""
-        className={className}
+        className={`${className} motion-reduce:transition-none transition-opacity duration-300 ease-out ${loaded ? 'opacity-100' : 'opacity-0'}`}
         loading="lazy"
         fetchPriority="low"
         decoding="async"
         onLoad={onLoad}
+        onError={onError}
       />
     </picture>
   );
@@ -69,13 +75,7 @@ function Slide({ project, language }: { project: Project; language: 'en' | 'es' 
   const title = project.title[language] || project.title.en;
   const category = project.category[language] || project.category.en;
   const knowMore = portfolioTranslations[language].card.knowMore;
-  const imgRef = useRef<HTMLImageElement>(null);
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
-    const img = imgRef.current;
-    if (img?.complete && img.naturalWidth > 0) setIsLoaded(true);
-  }, []);
+  const { ref: imgRef, loaded: isLoaded, onLoad: onImageLoad, onError: onImageError } = useImageLoaded();
 
   return (
     <Link
@@ -87,8 +87,10 @@ function Slide({ project, language }: { project: Project; language: 'en' | 'es' 
     >
       <ProjectImage
         project={project}
-        onLoad={() => setIsLoaded(true)}
+        onLoad={onImageLoad}
+        onError={onImageError}
         imgRef={imgRef}
+        loaded={isLoaded}
         className="h-full w-full object-cover"
       />
       <div
@@ -121,6 +123,7 @@ function Slide({ project, language }: { project: Project; language: 'en' | 'es' 
 
 function Thumbnail({ project, language }: { project: Project; language: 'en' | 'es' }) {
   const title = project.title[language] || project.title.en;
+  const { ref: imgRef, loaded, onLoad, onError } = useImageLoaded();
 
   return (
     <Link
@@ -130,7 +133,14 @@ function Thumbnail({ project, language }: { project: Project; language: 'en' | '
       aria-label={title}
       className="group/thumb relative block h-full w-full overflow-hidden rounded-lg border-2 border-brand-primary bg-brand-surface transition-colors hover:border-brand-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
     >
-      <ProjectImage project={project} className="h-full w-full object-cover" />
+      <ProjectImage
+        project={project}
+        onLoad={onLoad}
+        onError={onError}
+        imgRef={imgRef}
+        loaded={loaded}
+        className="h-full w-full object-cover"
+      />
       <span className="absolute inset-x-0 bottom-0 block bg-gradient-to-t from-black/85 to-transparent px-2 pb-1.5 pt-6">
         <span className="block truncate text-[0.65rem] font-medium text-white">{title}</span>
       </span>

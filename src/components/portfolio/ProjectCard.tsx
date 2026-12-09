@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import type { Project } from '../../data/portfolioData';
-import { serviceImageSrcSet } from '../../data/serviceImages';
+import { serviceImageSrcSet, useImageLoaded } from '../../data/serviceImages';
 import { preloadProjectDetail } from '../../lib/routePreload';
 import { portfolioTranslations } from '../../i18n/portfolioTranslations';
 
@@ -23,18 +23,22 @@ export default function ProjectCard({ project, language, sizes, to, className = 
   const category = project.category[language] || project.category.en;
   const summary = project.summary[language] || project.summary.en;
   const knowMore = portfolioTranslations[language].card.knowMore;
+  const { ref: imageRef, loaded: imageLoaded, onLoad: onImageLoad, onError: onImageError } = useImageLoaded();
 
   const body = (
     <article className={`${SKIN} h-full`}>
       <div>
         <div className="w-full aspect-[4/3] bg-brand-bg flex items-center justify-center border-b border-brand-border overflow-hidden relative">
           <img
+            ref={imageRef}
             src={`${import.meta.env.BASE_URL}${project.img}`}
             srcSet={serviceImageSrcSet(project.img, project.imgWidth)}
             sizes={sizes}
             alt={title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            className={`w-full h-full object-cover group-hover:scale-105 motion-reduce:transition-none [transition:opacity_300ms_ease-out,transform_500ms_ease-out] ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
             loading="lazy"
+            onLoad={onImageLoad}
+            onError={onImageError}
           />
         </div>
         <div className="p-6">

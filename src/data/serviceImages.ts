@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from 'react';
+
 const WIDTHS = [640, 1024, 1280, 1440, 1920, 2560, 3072] as const;
 const MOBILE_WIDTHS = [480, 640, 828, 1080, 1280] as const;
 
@@ -42,4 +44,19 @@ export function pinnedImageSrcSet(img: string, width: number): string {
 export function heroPinnedSrcSet(img: string, naturalWidth: number, pin: number): string {
   if (!img.endsWith('.webp') || naturalWidth <= pin) return `${base}${img} ${naturalWidth}w`;
   return pinnedImageSrcSet(img, pin);
+}
+
+export function useImageLoaded() {
+  const ref = useRef<HTMLImageElement>(null);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const image = ref.current;
+    if (image?.complete && image.naturalWidth > 0) setLoaded(true);
+  }, []);
+
+  const onLoad = () => setLoaded(true);
+  const onError = () => setLoaded(true);
+
+  return { ref, loaded, onLoad, onError };
 }
