@@ -60,8 +60,8 @@ function wordsIn(html) {
     .filter(Boolean).length;
 }
 
-function writeRoute(route) {
-  const appHtml = render(route.path);
+async function writeRoute(route) {
+  const appHtml = await render(route.path);
 
   if (!appHtml || appHtml.length < 1000) {
     throw new Error(`render SSR vacio o demasiado corto para ${route.path} (${appHtml.length} B)`);
@@ -89,7 +89,7 @@ const routes = getPrerenderRoutes();
 const entries = [];
 
 for (const route of routes) {
-  const entry = writeRoute(route);
+  const entry = await writeRoute(route);
   entries.push(entry);
   console.log(
     `prerender: ${route.path} -> ${route.htmlFile} (${entry.bytes} B, ~${entry.words} palabras)`,
@@ -97,7 +97,7 @@ for (const route of routes) {
 }
 
 const notFound = getNotFoundRoute();
-const notFoundEntry = writeRoute(notFound);
+const notFoundEntry = await writeRoute(notFound);
 entries.push(notFoundEntry);
 console.log(
   `prerender: ${notFound.path} -> ${notFound.htmlFile} (${notFoundEntry.bytes} B, ~${notFoundEntry.words} palabras, noindex)`,

@@ -30,6 +30,15 @@ const BLOCK_TAGS = new Set([
   'section', 'table', 'ul',
 ]);
 
+const INLINE_TAGS = new Set([
+  'a', 'abbr', 'b', 'bdi', 'bdo', 'br', 'cite', 'code', 'data', 'del', 'dfn',
+  'em', 'i', 'img', 'input', 'ins', 'kbd', 'label', 'mark', 'math', 'meter',
+  'output', 'picture', 'progress', 'q', 'ruby', 's', 'samp', 'slot', 'small',
+  'span', 'strong', 'sub', 'sup', 'svg', 'time', 'u', 'var', 'wbr',
+  'path', 'circle', 'line', 'rect', 'polyline', 'polygon', 'defs', 'symbol',
+  'use', 'tspan', 'marker', 'mpath',
+]);
+
 const NAMED_ENTITIES = {
   amp: '&', apos: "'", bull: '•', copy: '©', gt: '>', hellip: '…',
   ldquo: '“', lsquo: '‘', lt: '<', mdash: '—', middot: '·', nbsp: ' ',
@@ -81,7 +90,12 @@ function parseHtml(html) {
 
     if (html.startsWith('<!--', lt)) {
       const end = html.indexOf('-->', lt + 4);
-      index = end === -1 ? html.length : end + 3;
+      if (end === -1) {
+        index = html.length;
+        break;
+      }
+      append({ type: 'comment', value: html.slice(lt + 4, end) });
+      index = end + 3;
       continue;
     }
 
@@ -158,6 +172,10 @@ function isRemoved(element) {
   if (element.type !== 'element') return false;
   if (REMOVED_TAGS.has(element.tag)) return true;
   if (element.attrs['aria-hidden'] === 'true') return true;
+  if (element.attrs['aria-busy'] === 'true') return true;
+  if (element.attrs.id === 'hero-terminal') return true;
+  if (element.attrs['aria-label'] === 'Contact on WhatsApp') return true;
+  if (['script', 'style', 'noscript'].includes(element.tag)) return true;
   return classList(element).some((name) => REMOVED_CLASSES.has(name));
 }
 
@@ -254,7 +272,7 @@ function renderChildrenInline(element, context) {
 
 function isBlockLike(element) {
   if (element.type !== 'element') return false;
-  return BLOCK_TAGS.has(element.tag);
+  return !INLINE_TAGS.has(element.tag);
 }
 
 function renderBlocks(element, context) {
@@ -388,8 +406,54 @@ function extractJsonLd(html) {
   return blocks;
 }
 
+function resolveStreamedBoundaries(root) {
+  const hidden = new Map();
+  for (const element of findAll(
+    root,
+    (node) => node.type === 'element' && /^S:\d+$/.test(node.attrs.id ?? ''),
+  )) {
+    hidden.set(element.attrs.id.slice(2), element);
+  }
+  if (hidden.size === 0) return;
+
+  const consumed = new Set();
+
+  const walk = (node) => {
+    if (!node.children) return;
+    for (let i = 0; i < node.children.length; i += 1) {
+      const child = node.children[i];
+      if (child.type === 'element' && child.tag === 'template') {
+        const match = /^B:(\d+)$/.exec(child.attrs.id ?? '');
+        const segment = match ? hidden.get(match[1]) : null;
+        if (segment) {
+          let end = i + 1;
+          while (end < node.children.length) {
+            const candidate = node.children[end];
+            if (candidate.type === 'comment' && candidate.value.trim() === '/$') break;
+            end += 1;
+          }
+          const content = segment.children.filter((entry) => !isRemoved(entry));
+          node.children.splice(i, end - i + 1, ...content);
+          consumed.add(segment);
+          i += Math.max(0, content.length - 1);
+          continue;
+        }
+      }
+      walk(child);
+    }
+  };
+
+  walk(root);
+
+  for (const segment of consumed) {
+    const parent = findAll(root, (node) => node.children?.includes(segment))[0];
+    if (parent) parent.children = parent.children.filter((entry) => entry !== segment);
+  }
+}
+
 function toMarkdown(html, route) {
   const root = parseHtml(html);
+  resolveStreamedBoundaries(root);
   const body = findFirst(root, (element) => element.tag === 'body') ?? root;
   const main = findFirst(body, (element) => element.tag === 'main');
   const contentRoot = main ?? body;

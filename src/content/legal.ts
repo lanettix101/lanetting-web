@@ -24,19 +24,20 @@ export interface LegalDocument {
 export const retentionPeriods = {
   enquiries: '12 months',
   clientTechnicalData: '30 days after the engagement ends',
+  analytics: '14 months',
 } as const;
 
 export const legal: { privacy: LegalDocument; terms: LegalDocument } = {
   privacy: {
-    effectiveDate: '2026-09-26',
+    effectiveDate: '2026-12-09',
     command: { en: 'cat /legal/privacy.md', es: 'cat /legal/privacidad.md' },
     title: {
       en: 'Privacy Policy',
       es: 'Política de Privacidad',
     },
     description: {
-      en: 'How Eng. Luis Lanetti handles personal data. This site sets no cookies, runs no analytics and stores nothing on your device.',
-      es: 'Cómo maneja el Ing. Luis Lanetti los datos personales. Este sitio no instala cookies, no usa analítica y no almacena nada en tu dispositivo.',
+      en: 'How Eng. Luis Lanetti handles personal data. This site uses aggregated, cookieless Google Analytics to measure traffic and improve the site; it does not use advertising, profiling or sell data.',
+      es: 'Cómo maneja el Ing. Luis Lanetti los datos personales. Este sitio usa Google Analytics agregado y sin cookies para medir el tráfico y mejorar el sitio; no usa publicidad, perfilado ni vende datos.',
     },
     sections: [
       {
@@ -63,56 +64,77 @@ export const legal: { privacy: LegalDocument; terms: LegalDocument } = {
         ],
       },
       {
-        id: 'what-this-site-does-not-do',
+        id: 'analytics',
         heading: {
-          en: 'What this website does not do',
-          es: 'Lo que este sitio web no hace',
+          en: 'Analytics and site quality',
+          es: 'Analítica y calidad del sitio',
         },
         blocks: [
           {
-            kind: 'note',
+            kind: 'p',
             text: {
-              en: 'This website sets no cookies, runs no analytics or tracking, and stores nothing on your device. Your theme and language preference are not saved between visits, so the site cannot recognise you as a returning visitor.',
-              es: 'Este sitio web no instala cookies, no ejecuta analítica ni rastreo, y no almacena nada en tu dispositivo. Tu preferencia de tema e idioma no se guarda entre visitas, por lo que el sitio no puede reconocerte como visitante recurrente.',
+              en: 'This website uses Google Tag Manager (container GTM-WPS5B4T4) to load Google Analytics 4 (measurement ID G-JNBB273KL6). I use it only to measure traffic and understand how the site is used, so I can keep it working, fix problems and improve its content. It is not used for advertising, remarketing, profiling or selling data.',
+              es: 'Este sitio web usa Google Tag Manager (contenedor GTM-WPS5B4T4) para cargar Google Analytics 4 (identificador de medición G-JNBB273KL6). Lo uso únicamente para medir el tráfico y entender cómo se usa el sitio, de modo que pueda mantenerlo funcionando, corregir problemas y mejorar su contenido. No se usa para publicidad, remarketing, perfilado ni venta de datos.',
             },
           },
           {
             kind: 'p',
             text: {
-              en: 'Concretely, the site:',
-              es: 'En concreto, el sitio:',
+              en: 'The analytics tag records aggregated usage data: the page visited, the referring page, the language, the browser and device type, the approximate location derived from the IP address, and interactions such as clicks or the use of navigation. I do not receive your name, email address or any other directly identifying information from it, and the site has no forms or accounts that could associate that data with you.',
+              es: 'La etiqueta de analítica registra datos de uso agregados: la página visitada, la página de referencia, el idioma, el tipo de navegador y dispositivo, la ubicación aproximada derivada de la dirección IP y las interacciones, como clics o el uso de la navegación. No recibo tu nombre, dirección de correo ni ningún otro dato que te identifique directamente a través de ella, y el sitio no tiene formularios ni cuentas que puedan asociar esos datos contigo.',
+            },
+          },
+          {
+            kind: 'note',
+            text: {
+              en: 'Google Consent Mode v2 is configured with analytics storage denied by default. As a result, Google Analytics does not set _ga or _ga_* cookies and does not store identifiers on your device. If this configuration ever changes, this policy will be updated and any required consent will be requested before a cookie is set.',
+              es: 'Google Consent Mode v2 está configurado con el almacenamiento de analítica denegado por defecto. Como resultado, Google Analytics no instala las cookies _ga ni _ga_* y no almacena identificadores en tu dispositivo. Si esta configuración cambia, esta política se actualizará y se solicitará el consentimiento necesario antes de instalar cualquier cookie.',
+            },
+          },
+          {
+            kind: 'p',
+            text: {
+              en: 'The legal basis for this analytics is my legitimate interest in measuring and improving the website. You can object at any time by blocking googletagmanager.com and google-analytics.com in your browser or content blocker, by disabling JavaScript, or by using Google\'s Analytics opt-out browser add-on.',
+              es: 'La base legal de esta analítica es mi interés legítimo en medir y mejorar el sitio web. Puedes oponerte en cualquier momento bloqueando googletagmanager.com y google-analytics.com en tu navegador o bloqueador de contenido, desactivando JavaScript o usando el complemento de inhabilitación de Google Analytics.',
+            },
+          },
+          {
+            kind: 'p',
+            text: {
+              en: 'Beyond the analytics tag, the site:',
+              es: 'Aparte de la etiqueta de analítica, el sitio:',
             },
           },
           {
             kind: 'ul',
             items: [
               {
-                en: 'sets no cookies and reads no cookies;',
-                es: 'no instala ni lee cookies;',
-              },
-              {
                 en: 'does not write to localStorage, sessionStorage or IndexedDB;',
                 es: 'no escribe en localStorage, sessionStorage ni IndexedDB;',
               },
               {
-                en: 'loads no analytics, tag manager, pixel, beacon or session-recording script;',
-                es: 'no carga scripts de analítica, tag manager, pixels, beacons ni grabación de sesión;',
+                en: 'does not load advertising pixels, remarketing tags, session-recording tools or social media widgets;',
+                es: 'no carga píxeles publicitarios, etiquetas de remarketing, herramientas de grabación de sesión ni widgets de redes sociales;',
               },
               {
-                en: 'loads no external web fonts, stylesheets, scripts or images; every asset is served from this site\'s own domain;',
-                es: 'no carga fuentes, hojas de estilo, scripts ni imágenes externas; todos los recursos se sirven desde el dominio del propio sitio;',
+                en: 'loads no external web fonts, stylesheets or images; every asset except the Google tag is served from this site\'s own domain;',
+                es: 'no carga fuentes, hojas de estilo ni imágenes externas; todos los recursos salvo la etiqueta de Google se sirven desde el dominio del propio sitio;',
               },
               {
-                en: 'embeds no third-party content, no video, and no social media widgets.',
-                es: 'no incrusta contenido de terceros, ni vídeo, ni widgets de redes sociales.',
+                en: 'has no contact form, newsletter, comment system or user account;',
+                es: 'no tiene formulario de contacto, boletín, sistema de comentarios ni cuenta de usuario;',
+              },
+              {
+                en: 'stores your theme and language preference only in memory for the current visit; it does not persist them between visits.',
+                es: 'guarda tu preferencia de tema e idioma solo en memoria durante la visita actual; no la conserva entre visitas.',
               },
             ],
           },
           {
             kind: 'p',
             text: {
-              en: 'These are not intentions but verifiable facts: the site is built from open source libraries and its full source is inspectable. If this ever changes, this policy is updated before the change goes live, and the effective date below changes accordingly.',
-              es: 'No son intenciones sino hechos verificables: el sitio está construido con librerías de código abierto y su código fuente es inspeccionable. Si esto cambia, esta política se actualiza antes de que el cambio se publique, y la fecha de vigencia que aparece más abajo se modifica en consecuencia.',
+              en: 'These are not intentions but verifiable facts: the site is built from open source libraries and its full source is inspectable. The privacy check in the build verifies that the only external analytics script is the Google tag described here and that no other tracker or client-side storage is present.',
+              es: 'No son intenciones sino hechos verificables: el sitio está construido con librerías de código abierto y su código fuente es inspeccionable. La comprobación de privacidad del build verifica que el único script externo de analítica es la etiqueta de Google descrita aquí y que no hay ningún otro rastreador ni almacenamiento del lado del cliente.',
             },
           },
         ],
@@ -236,8 +258,8 @@ export const legal: { privacy: LegalDocument; terms: LegalDocument } = {
           {
             kind: 'p',
             text: {
-              en: 'I have no access to those logs, no server-side application, no database and no session store. I cannot identify visitors from this site, and I do not attempt to.',
-              es: 'No tengo acceso a esos registros, ni al servidor como tal, ni bases de datos asociadas, ni a datos de sesiones. No puedo identificar a los visitantes de este sitio, y no lo intento.',
+              en: 'I have no access to GitHub\'s raw logs, no server-side application, no database and no session store. The only visitor information I receive is the aggregated analytics described above; I cannot identify individual visitors from it, and I do not attempt to.',
+              es: 'No tengo acceso a los registros brutos de GitHub, ni al servidor como tal, ni bases de datos asociadas, ni a datos de sesiones. La única información sobre visitantes que recibo es la analítica agregada descrita arriba; no puedo identificar a visitantes individuales a partir de ella, y no lo intento.',
             },
           },
         ],
@@ -260,8 +282,8 @@ export const legal: { privacy: LegalDocument; terms: LegalDocument } = {
             kind: 'ul',
             items: [
               {
-                en: 'Google LLC, United States, for the email account in which enquiries and client correspondence are held;',
-                es: 'Google LLC, Estados Unidos, por la cuenta de correo en la que se gestionan las consultas y la correspondencia con clientes;',
+                en: 'Google LLC, United States, for the email account in which enquiries and client correspondence are held, and for Google Tag Manager and Google Analytics;',
+                es: 'Google LLC, Estados Unidos, por la cuenta de correo en la que se gestionan las consultas y la correspondencia con clientes, y por Google Tag Manager y Google Analytics;',
               },
               {
                 en: 'GitHub, Inc., United States, for the hosting of this website;',
@@ -280,8 +302,8 @@ export const legal: { privacy: LegalDocument; terms: LegalDocument } = {
           {
             kind: 'p',
             text: {
-              en: 'These transfers are necessary to deliver the service you asked for, which is the legal basis for making them. They are not used for any other purpose and I do not sell or share personal data with third parties for their own benefit. I will apply appropriate safeguards in any engagement with a client established in the European Economic Area.',
-              es: 'Estos envíos de datos son necesarios para prestar el servicio solicitado, que es la base jurídica para efectuarlos. No se utilizan para ningún otro fin y no vendo ni comparto datos personales con terceros para su propio beneficio. Aplicaré las salvaguardas adecuadas en cualquier relación con un cliente establecido en el Espacio Económico Europeo.',
+              en: 'For email, scheduling and messaging, these transfers are necessary to deliver the service you asked for, which is the legal basis for making them. For analytics, the transfer is based on my legitimate interest in measuring and improving the site; Google relies on the EU-US Data Privacy Framework and standard contractual clauses for transfers from the European Economic Area. The data is not used for any other purpose and I do not sell or share personal data with third parties for their own benefit. I will apply appropriate safeguards in any engagement with a client established in the European Economic Area.',
+              es: 'Para el correo, la agenda y la mensajería, estos envíos son necesarios para prestar el servicio solicitado, que es la base jurídica para efectuarlos. Para la analítica, el envío se basa en mi interés legítimo en medir y mejorar el sitio; Google se ampara en el Marco de Privacidad de Datos entre la UE y EE. UU. y en cláusulas contractuales tipo para las transferencias desde el Espacio Económico Europeo. Los datos no se utilizan para ningún otro fin y no vendo ni comparto datos personales con terceros para su propio beneficio. Aplicaré las salvaguardas adecuadas en cualquier relación con un cliente establecido en el Espacio Económico Europeo.',
             },
           },
         ],
@@ -297,8 +319,12 @@ export const legal: { privacy: LegalDocument; terms: LegalDocument } = {
             kind: 'ul',
             items: [
               {
-                en: `Data collected by this website: none, because none is collected.`,
-                es: `Datos recopilados por este sitio web: ninguno, porque no se recopila ninguno.`,
+                en: `Data collected by this website: none directly; the only visitor information is the aggregated, cookieless analytics described above.`,
+                es: `Datos recopilados por este sitio web: ninguno directamente; la única información sobre visitantes es la analítica agregada y sin cookies descrita arriba.`,
+              },
+              {
+                en: `Analytics: aggregated usage data retained by Google for up to ${retentionPeriods.analytics}; no cookies or persistent identifiers are stored on your device.`,
+                es: `Analítica: datos de uso agregados retenidos por Google hasta ${retentionPeriods.analytics}; no se almacenan cookies ni identificadores persistentes en tu dispositivo.`,
               },
               {
                 en: `Enquiries and project correspondence: ${retentionPeriods.enquiries}, after which I delete them.`,
@@ -340,8 +366,8 @@ export const legal: { privacy: LegalDocument; terms: LegalDocument } = {
           {
             kind: 'p',
             text: {
-              en: 'This website collects no data, so there is normally nothing held about you and no automated decision-making, profiling or automated access decision applies to you. If your data is held by one of the services listed above — for example a Calendly booking or a WhatsApp conversation — you must direct that request to that service, and I will assist you with a correction or deletion I am authorised to make.',
-              es: 'Este sitio web no recopila datos, por lo que normalmente no hay nada almacenado sobre ti ni se aplica ninguna decisión automatizada, perfilado o decisión automatizada de acceso. Si tus datos están en poder de alguno de los servicios indicados arriba (por ejemplo una reserva en Calendly o una conversación en WhatsApp) debes dirigir la solicitud a ese servicio, y yo te ayudaré con la corrección o eliminación que me esté autorizado a realizar.',
+              en: 'You can normally ask me to confirm whether I hold data about you, to correct it or to delete it. Because the site has no forms or accounts, there is normally nothing held about you beyond the aggregated analytics described above, which is kept by Google and not by me. If your data is held by one of the services listed above — for example a Calendly booking or a WhatsApp conversation — you must direct that request to that service, and I will assist you with a correction or deletion I am authorised to make. You can also object to the analytics at any time by blocking googletagmanager.com and google-analytics.com in your browser or content blocker, by disabling JavaScript, or by using Google\'s Analytics opt-out browser add-on.',
+              es: 'Puedes pedirme que confirme si tengo datos sobre ti, que los corrija o que los elimine. Como el sitio no tiene formularios ni cuentas, normalmente no hay nada almacenado sobre ti más allá de la analítica agregada descrita arriba, que está retenida por Google y no por mí. Si tus datos están en poder de alguno de los servicios indicados arriba (por ejemplo una reserva en Calendly o una conversación en WhatsApp) debes dirigir la solicitud a ese servicio, y yo te ayudaré con la corrección o eliminación que me esté autorizado a realizar. También puedes oponerte a la analítica en cualquier momento bloqueando googletagmanager.com y google-analytics.com en tu navegador o bloqueador de contenido, desactivando JavaScript o usando el complemento de inhabilitación de Google Analytics.',
             },
           },
           {
@@ -391,8 +417,12 @@ export const legal: { privacy: LegalDocument; terms: LegalDocument } = {
                 es: 'que se añada a alguna página un contenido incrustado de terceros, un vídeo, un widget o un recurso alojado externamente, incluida la sección de muestras de portafolio de las páginas de servicio;',
               },
               {
-                en: 'analytics, a tag manager, a pixel, a beacon, a session-recording tool or a cookie is introduced;',
-                es: 'que se introduzca analítica, un tag manager, un píxel, un beacon, una herramienta de grabación de sesión o una cookie;',
+                en: 'analytics, a tag manager, a pixel, a beacon, a session-recording tool or a cookie is introduced or changed;',
+                es: 'que se introduzca o cambie analítica, un tag manager, un píxel, un beacon, una herramienta de grabación de sesión o una cookie;',
+              },
+              {
+                en: 'the analytics provider, container ID, measurement ID, data retention period or cookie behaviour changes;',
+                es: 'que cambie el proveedor de analítica, el ID del contenedor, el ID de medición, el período de retención de datos o el comportamiento de las cookies;',
               },
               {
                 en: 'the site starts persisting data on your device through localStorage, sessionStorage, IndexedDB or any other mechanism;',

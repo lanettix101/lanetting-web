@@ -51,6 +51,21 @@ for (const path of ['/privacy', '/terms']) {
   if (!html.includes(SITE_URL)) {
     failures.push(`${path} no interpola SITE_URL en el texto legal`);
   }
+
+  if (path === '/privacy') {
+    if (!html.includes('GTM-WPS5B4T4')) {
+      failures.push(`${path} no declara el contenedor GTM-WPS5B4T4`);
+    }
+    if (!html.includes('G-JNBB273KL6')) {
+      failures.push(`${path} no declara el ID de medición G-JNBB273KL6`);
+    }
+    if (!html.includes('Google Analytics')) {
+      failures.push(`${path} no divulga Google Analytics`);
+    }
+    if (!/(cookieless|sin cookies|Consent Mode)/i.test(html)) {
+      failures.push(`${path} no describe la analítica como cookieless / Consent Mode`);
+    }
+  }
 }
 
 for (const route of indexable) {

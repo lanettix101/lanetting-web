@@ -3,6 +3,22 @@ import { join, extname } from 'node:path';
 
 const DIST = 'dist';
 
+const DECLARED_ANALYTICS_IDS = [
+  'GTM-WPS5B4T4',
+  'G-JNBB273KL6',
+];
+
+const GTM_SCRIPT_URL = 'https://www.googletagmanager.com/gtm.js?id=GTM-WPS5B4T4';
+
+const DECLARED_CONSENT =
+  /<script>\s*window\.dataLayer = window\.dataLayer \|\| \[\];[\s\S]*?gtag\('js', new Date\(\)\);\s*<\/script>/;
+const DECLARED_GTM_LOADER =
+  /<script async src="https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-WPS5B4T4"><\/script>/;
+
+function stripDeclaredSnippet(src) {
+  return src.replace(DECLARED_CONSENT, '').replace(DECLARED_GTM_LOADER, '');
+}
+
 const BANNED_SIGNATURES = [
   ['document.cookie', 'cookie write/read'],
   ['localStorage.', 'localStorage access'],
@@ -11,8 +27,12 @@ const BANNED_SIGNATURES = [
   ['caches.open', 'Cache Storage access'],
   ['navigator.sendBeacon', 'sendBeacon call'],
   ['navigator.geolocation', 'geolocation prompt'],
-  ['googletagmanager.com', 'Google Tag Manager'],
-  ['google-analytics.com', 'Google Analytics'],
+  ['googletagmanager.com/gtm.js', 'Google Tag Manager loader'],
+  ['googletagmanager.com/ns.html', 'Google Tag Manager noscript'],
+  ['google-analytics.com/g/collect', 'Google Analytics collect'],
+  ['google-analytics.com/j/collect', 'Google Analytics collect'],
+  ['google-analytics.com/analytics.js', 'Google Analytics script'],
+  ['google-analytics.com/ga.js', 'Google Analytics script'],
   ['gtag(', 'gtag() analytics call'],
   ['dataLayer', 'GTM dataLayer'],
   ['plausible.io', 'Plausible'],
@@ -37,10 +57,10 @@ const BANNED_SIGNATURES = [
 
   ['sentry.io', 'Sentry'],
 ];
+
 const SUBRESOURCE_TAGS =
   /<(script|img|iframe|embed|object|source|audio|video|track)\b[^>]*\b(?:src|data)="([^"]*)"/gi;
 const LINK_TAGS = /<link\b[^>]*>/gi;
-const EXTERNAL_CSS = /(?:@import\s+url\(|url\(\s*['"]?)https?:\/\//gi;
 
 const SITE_ORIGIN = 'https://lanettix101.github.io';
 
@@ -48,7 +68,9 @@ function walk(dir, out = []) {
   for (const entry of readdirSync(dir)) {
     const full = join(dir, entry);
     if (statSync(full).isDirectory()) walk(full, out);
-    else out.push(full);
+    else out.push(full);// Inline / phrase-level HTML tags that must never become markdown blocks.
+// Custom motion/wrapper tags (e.g. `hf`, `uf`, `lf`) are deliberately absent so
+// they are treated as block containers and their inner headings survive.
   }
   return out;
 }
@@ -61,16 +83,60 @@ function checkSignatures() {
   );
 
   for (const file of files) {
-    const src = readFileSync(file, 'utf8');
+    const src = stripDeclaredSnippet(readFileSync(file, 'utf8'));
     for (const [needle, label] of BANNED_SIGNATURES) {
-      if (src.includes(needle)) {
-        const idx = src.indexOf(needle);
+      let startIdx = 0;
+      let idx;
+      while ((idx = src.indexOf(needle, startIdx)) !== -1) {
         const line = src.slice(0, idx).split('\n').length;
         failures.push(`tracker/storage signature "${label}" (${needle}) in ${file}:${line}`);
+        startIdx = idx + needle.length;
       }
     }
   }
   return files.length;
+}
+
+function checkDeclaredAnalytics() {
+  const indexPath = join(DIST, 'index.html');
+  const privacyPath = join(DIST, 'privacy.html');
+
+  if (!existsSync(indexPath)) {
+    failures.push('dist/index.html is missing — run `npm run build` first.');
+    return;
+  }
+
+  const indexHtml = readFileSync(indexPath, 'utf8');
+
+  if (!indexHtml.includes('GTM-WPS5B4T4')) {
+    failures.push('dist/index.html: Google Tag Manager container GTM-WPS5B4T4 is missing.');
+  }
+  if (!DECLARED_CONSENT.test(indexHtml)) {
+    failures.push('dist/index.html: the declared Consent Mode default snippet is missing.');
+  }
+  if (!indexHtml.includes("analytics_storage: 'denied'")) {
+    failures.push("dist/index.html: analytics_storage must default to 'denied'.");
+  }
+  if (indexHtml.includes("analytics_storage: 'granted'")) {
+    failures.push("dist/index.html: analytics_storage is 'granted' — expected 'denied' by default.");
+  }
+
+  if (existsSync(privacyPath)) {
+    const privacyHtml = readFileSync(privacyPath, 'utf8');
+    for (const id of DECLARED_ANALYTICS_IDS) {
+      if (!privacyHtml.includes(id)) {
+        failures.push(`dist/privacy.html: missing declared analytics id ${id}.`);
+      }
+    }
+    if (!privacyHtml.includes('Google Analytics')) {
+      failures.push('dist/privacy.html: does not disclose Google Analytics.');
+    }
+    if (!/(cookieless|sin cookies|Consent Mode)/i.test(privacyHtml)) {
+      failures.push('dist/privacy.html: does not describe cookieless analytics / Consent Mode.');
+    }
+  } else {
+    failures.push('dist/privacy.html is missing — cannot verify the analytics disclosure.');
+  }
 }
 
 function checkIndexHtml() {
@@ -83,12 +149,13 @@ function checkIndexHtml() {
 
   const inspect = (url) => {
     if (!url || /^(data:|blob:|#|\/|\.{1,2}\/)/i.test(url)) return;
+    if (url === GTM_SCRIPT_URL) return;
     if (/^https?:\/\//i.test(url) && !url.startsWith(SITE_ORIGIN)) {
       failures.push(`non-same-origin subresource in index.html: ${url}`);
     }
   };
 
-  for (const [, tag, url] of html.matchAll(SUBRESOURCE_TAGS)) inspect(url);
+  for (const [, , url] of html.matchAll(SUBRESOURCE_TAGS)) inspect(url);
 
   for (const [tag] of html.matchAll(LINK_TAGS)) {
     const rel = tag.match(/\brel="([^"]*)"/i)?.[1]?.toLowerCase() ?? '';
@@ -108,6 +175,7 @@ function main() {
 
   const scanned = checkSignatures();
   checkIndexHtml();
+  checkDeclaredAnalytics();
 
   console.log(`  Scanned ${scanned} built file(s) for trackers and client-side storage.`);
   console.log('  Audited dist/index.html for non-same-origin subresources.');
@@ -116,14 +184,14 @@ function main() {
     console.error(`\n  PRIVACY CHECK FAILED — ${failures.length} problem(s):\n`);
     for (const f of failures) console.error(`    - ${f}`);
     console.error(
-      '\n  If you added one of these on purpose, update src/content/legal.ts and the' +
-        '\n  affected section of the privacy policy, bump its effectiveDate, and relax the' +
-        '\n  matching signature in scripts/verify-no-trackers.mjs.\n'
+      '  Only the declared Google analytics may appear in the build (GTM-WPS5B4T4,' +
+        ' G-JNBB273KL6). Any other tracker, client-side storage or external subresource' +
+        ' must be removed or explicitly declared here and in src/content/legal.ts.'
     );
     process.exit(1);
   }
 
-  console.log('\n  PASS — no trackers, no client-side storage, no third-party subresources.\n');
+  console.log('\n  PASS — only declared analytics present, no client-side storage, no third-party subresources.\n');
 }
 
 main();
