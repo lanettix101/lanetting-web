@@ -17,7 +17,8 @@ import ConsoleHeading from '../components/ui/ConsoleHeading';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useScrollToTop } from '../hooks/useScrollToTop';
-import { serviceMeta, notFoundMeta } from '../lib/routeMeta';
+import { notFoundMeta } from '../lib/routeMeta';
+import { serviceMeta } from '../lib/routeMetaPages';
 import { servicesData } from '../data/servicesData';
 import { serviceImageSrcSet, serviceDetailSizes } from '../data/serviceImages';
 
@@ -99,6 +100,7 @@ export default function ServiceDetail() {
         as="h1"
         command={`${t.serviceDetail.commandPrefix}${service.slug}.spec`}
         text={title}
+        instant
         className="text-2xl sm:text-3xl md:text-5xl font-bold text-brand-primary mb-6"
       />
 

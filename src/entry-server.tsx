@@ -4,7 +4,7 @@ import { StaticRouter } from 'react-router-dom';
 import AppContent from './AppContent';
 import AppRoutes from './AppRoutes';
 
-export { getPrerenderRoutes, getNotFoundRoute } from './lib/routeMeta';
+export { getPrerenderRoutes, getNotFoundRoute } from './lib/prerenderRoutes';
 export { renderSeoHead } from './lib/seo';
 
 export function render(path: string): Promise<string> {

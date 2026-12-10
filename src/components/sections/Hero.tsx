@@ -33,6 +33,7 @@ export default function Hero() {
             text={t.hero.title}
             charDelay={70}
             pauseDelay={150}
+            instant
             className="text-xl sm:text-xl md:text-3xl lg:text-4xl font-bold text-brand-primary tracking-tight leading-tight mb-6 text-center p-2"
           />
           <p className="text-md md:text-md text-brand-text/80 max-w-2xl mb-10 leading-relaxed text-center p-3">

@@ -3,7 +3,7 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useScrollToTop } from '../hooks/useScrollToTop';
 import { useLanguage } from '../i18n/LanguageContext';
 import { legal } from '../content/legal';
-import { privacyMeta } from '../lib/routeMeta';
+import { privacyMeta } from '../lib/routeMetaPages';
 
 export default function Privacy() {
   const { language } = useLanguage();

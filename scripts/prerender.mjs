@@ -49,6 +49,23 @@ function withApp(html, appHtml) {
   return html.replace(rootMarker, () => `<div id="root">${appHtml}</div>`);
 }
 
+function withLcpPreload(html, route, appHtml) {
+  if (route.path !== '/') return html;
+
+  const carouselStart = appHtml.indexOf('id="portfolio-carousel"');
+  if (carouselStart < 0) return html;
+
+  const carousel = appHtml.slice(carouselStart, carouselStart + 5000);
+  const mobile = carousel.match(
+    /<source media="\(max-width: 768px\)" srcSet="([^"]+)" sizes="([^"]+)"/,
+  );
+  if (!mobile) return html;
+
+  const link = `<link rel="preload" as="image" fetchpriority="high" media="(max-width: 768px)" imagesrcset="${mobile[1]}" imagesizes="${mobile[2]}">`;
+
+  return html.replace(/(<meta charset="[^"]*"\s*\/?>)/, (match) => `${match}${link}`);
+}
+
 function wordsIn(html) {
   return html
     .replace(/<script[\s\S]*?<\/script>/g, ' ')
@@ -67,7 +84,11 @@ async function writeRoute(route) {
     throw new Error(`render SSR vacio o demasiado corto para ${route.path} (${appHtml.length} B)`);
   }
 
-  const html = withHead(withApp(template, appHtml), route.documentMeta);
+  const html = withLcpPreload(
+    withHead(withApp(template, appHtml), route.documentMeta),
+    route,
+    appHtml,
+  );
   const target = join(dist, route.htmlFile);
   mkdirSync(dirname(target), { recursive: true });
   writeFileSync(target, html);

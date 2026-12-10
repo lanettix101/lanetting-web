@@ -25,6 +25,7 @@ export default function Portfolio() {
               as="h1"
               command={pt.command}
               text={pt.title}
+              instant
               className="text-xl sm:text-2xl md:text-4xl font-bold text-brand-primary mb-4 text-center"
             />
             <p className="text-brand-accent text-center">{pt.desc}</p>
@@ -35,13 +36,14 @@ export default function Portfolio() {
           <p className="text-center text-brand-text/70 py-16">{pt.empty}</p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {projects.map((project) => (
+            {projects.map((project, index) => (
               <ProjectCard
                 key={project.slug}
                 project={project}
                 language={language}
                 sizes={portfolioCardSizes}
                 to={`/portfolio/${project.slug}`}
+                priority={index === 0}
               />
             ))}
           </div>

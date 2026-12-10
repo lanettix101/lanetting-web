@@ -1,9 +1,9 @@
 import { lazy, Suspense } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Home from './pages/Home';
-import ServiceDetail from './pages/ServiceDetail';
 import NotFound from './pages/NotFound';
 
+const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
 const Portfolio = lazy(() => import('./pages/Portfolio'));

@@ -42,7 +42,7 @@ export default function PortfolioTransition({ children }: { children: ReactNode 
   const enabled = frozen.current.enabled;
 
   return (
-    <AnimatePresence mode="wait" custom={enabled} initial={false}>
+    <AnimatePresence mode="wait" custom={enabled}>
       <motion.div
         key={key}
         custom={enabled}

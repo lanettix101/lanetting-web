@@ -58,6 +58,7 @@ export default function LegalDocument({ doc }: { doc: LegalDocument }) {
         as="h1"
         command={t(doc.command, language)}
         text={t(doc.title, language)}
+        instant
         className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-primary mb-4"
       />
 

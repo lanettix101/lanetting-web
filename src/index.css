@@ -3,65 +3,17 @@
 @font-face {
   font-family: "JetBrains Mono";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 100 800;
   font-display: swap;
-  src: url("/webfonts/JetBrainsMono-Regular.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "JetBrains Mono";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/webfonts/JetBrainsMono-Medium.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "JetBrains Mono";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/webfonts/JetBrainsMono-SemiBold.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "JetBrains Mono";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/webfonts/JetBrainsMono-Bold.woff2") format("woff2");
-}
-
-  @font-face {
-    font-family: "Montserrat";
-    font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/webfonts/Montserrat-Regular.woff2") format("woff2");
+  src: url("/webfonts/JetBrainsMono-Variable.woff2") format("woff2");
 }
 
 @font-face {
   font-family: "Montserrat";
   font-style: normal;
-  font-weight: 500;
+  font-weight: 100 900;
   font-display: swap;
-  src: url("/webfonts/Montserrat-Medium.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Montserrat";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/webfonts/Montserrat-SemiBold.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Montserrat";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/webfonts/Montserrat-Bold.woff2") format("woff2");
+  src: url("/webfonts/Montserrat-Variable.woff2") format("woff2");
 }
 
 @theme {
@@ -93,6 +45,19 @@
   @media (min-width: 769px), (max-width: 768px) and (orientation: landscape) {
     opacity: 1;
   }
+}
+
+.defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+.img-fade {
+  opacity: 0;
+}
+
+.img-fade[data-loaded='true'] {
+  opacity: 1;
 }
 
 @layer base {

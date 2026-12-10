@@ -5,8 +5,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
-  <link rel="preload" href="%BASE_URL%webfonts/Montserrat-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="%BASE_URL%webfonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="%BASE_URL%webfonts/Montserrat-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="%BASE_URL%webfonts/JetBrainsMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <!-- seo:start -->
   <title>Full-Stack Software Engineer | Eng. Luis Lanetti</title>
 
@@ -109,7 +109,40 @@
     });
     gtag('js', new Date());
   </script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WPS5B4T4"></script>
+  <script>
+    (() => {
+      const mark = (event) => {
+        const target = event.target;
+        if (target && target.tagName === 'IMG' && target.classList.contains('img-fade')) {
+          target.dataset.loaded = 'true';
+        }
+      };
+      document.addEventListener('load', mark, true);
+      document.addEventListener('error', mark, true);
+      const markComplete = () => {
+        document.querySelectorAll('img.img-fade').forEach((img) => {
+          if (img.complete && img.naturalWidth > 0) img.dataset.loaded = 'true';
+        });
+      };
+      document.addEventListener('DOMContentLoaded', markComplete);
+      addEventListener('load', markComplete);
+    })();
+  </script>
+  <noscript>
+    <style>.img-fade { opacity: 1 !important; }</style>
+  </noscript>
+  <script>
+    (() => {
+      const load = () => {
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WPS5B4T4';
+        document.head.appendChild(script);
+      };
+      if (document.readyState === 'complete') load();
+      else addEventListener('load', load, { once: true });
+    })();
+  </script>
 </head>
 
 <body translate="no">

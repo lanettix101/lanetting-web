@@ -13,7 +13,7 @@ const GTM_SCRIPT_URL = 'https://www.googletagmanager.com/gtm.js?id=GTM-WPS5B4T4'
 const DECLARED_CONSENT =
   /<script>\s*window\.dataLayer = window\.dataLayer \|\| \[\];[\s\S]*?gtag\('js', new Date\(\)\);\s*<\/script>/;
 const DECLARED_GTM_LOADER =
-  /<script async src="https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-WPS5B4T4"><\/script>/;
+  /<script>\s*\(\(\) => \{\s*const load = \(\) => \{[\s\S]*?https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-WPS5B4T4[\s\S]*?\}\)\(\);\s*<\/script>/;
 
 function stripDeclaredSnippet(src) {
   return src.replace(DECLARED_CONSENT, '').replace(DECLARED_GTM_LOADER, '');
@@ -68,9 +68,7 @@ function walk(dir, out = []) {
   for (const entry of readdirSync(dir)) {
     const full = join(dir, entry);
     if (statSync(full).isDirectory()) walk(full, out);
-    else out.push(full);// Inline / phrase-level HTML tags that must never become markdown blocks.
-// Custom motion/wrapper tags (e.g. `hf`, `uf`, `lf`) are deliberately absent so
-// they are treated as block containers and their inner headings survive.
+    else out.push(full);
   }
   return out;
 }

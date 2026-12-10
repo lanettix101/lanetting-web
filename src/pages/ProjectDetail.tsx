@@ -10,7 +10,8 @@ import { getProjectBySlug, getServiceById, getServiceIdsForProject } from '../da
 import { preloadPortfolio } from '../lib/routePreload';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useScrollToTop } from '../hooks/useScrollToTop';
-import { projectMeta, notFoundMeta } from '../lib/routeMeta';
+import { notFoundMeta } from '../lib/routeMeta';
+import { projectMeta } from '../lib/routeMetaPages';
 import NotFound from './NotFound';
 
 export default function ProjectDetail() {

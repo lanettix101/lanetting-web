@@ -4,6 +4,7 @@ import {
   COVER_SMALL_MEDIA,
   COVER_PINNED_MOBILE_WIDTH,
   COVER_PINNED_DESKTOP_WIDTH,
+  MOBILE_WIDTHS,
 } from '../../data/serviceImages';
 import type { Project } from '../../data/portfolioData';
 
@@ -39,7 +40,7 @@ export default function ProjectHeroCover({ img, imgWidth, imgMobile, imgMobileWi
       <picture className="absolute inset-0 block">
         <source
           media={COVER_SMALL_MEDIA}
-          srcSet={heroPinnedSrcSet(imgMobile, imgMobileWidth, COVER_PINNED_MOBILE_WIDTH)}
+          srcSet={heroPinnedSrcSet(imgMobile, imgMobileWidth, COVER_PINNED_MOBILE_WIDTH, MOBILE_WIDTHS)}
           sizes={projectHeroSizes}
         />
         <img

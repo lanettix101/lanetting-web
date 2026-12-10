@@ -9,6 +9,7 @@ interface ConsoleHeadingProps {
   onTypingDone?: () => void;
   charDelay?: number;
   pauseDelay?: number;
+  instant?: boolean;
 }
 
 export default function ConsoleHeading({
@@ -19,30 +20,32 @@ export default function ConsoleHeading({
   onTypingDone,
   charDelay = 70,
   pauseDelay = 300,
+  instant = false,
 }: ConsoleHeadingProps) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-10%" });
   const [displayedCommand, setDisplayedCommand] = useState("");
-  const [showOutput, setShowOutput] = useState(false);
+  const [showOutput, setShowOutput] = useState(instant);
+  const started = useRef(false);
 
   useEffect(() => {
-    if (isInView && !showOutput) {
-      let i = 0;
-      const interval = setInterval(() => {
-        setDisplayedCommand(command.substring(0, i + 1));
-        i++;
-        if (i >= command.length) {
-          clearInterval(interval);
-          setTimeout(() => {
-            setShowOutput(true);
-            onTypingDone?.();
-          }, pauseDelay);
-        }
-      }, charDelay);
-      
-      return () => clearInterval(interval);
-    }
-  }, [isInView, command, showOutput, onTypingDone, charDelay, pauseDelay]);
+    if (!isInView || started.current) return;
+    started.current = true;
+    let i = 0;
+    const interval = setInterval(() => {
+      setDisplayedCommand(command.substring(0, i + 1));
+      i++;
+      if (i >= command.length) {
+        clearInterval(interval);
+        setTimeout(() => {
+          setShowOutput(true);
+          onTypingDone?.();
+        }, pauseDelay);
+      }
+    }, charDelay);
+
+    return () => clearInterval(interval);
+  }, [isInView, command, onTypingDone, charDelay, pauseDelay]);
 
   return (
     <div ref={ref} className={`${className} font-mono flex flex-col`}>

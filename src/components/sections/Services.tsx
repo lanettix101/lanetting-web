@@ -36,7 +36,7 @@ export default function Services() {
   };
 
   return (
-    <section id="services" className="py-12 md:py-16">
+    <section id="services" className="defer-render py-12 md:py-16">
       <div className="container mx-auto px-4">
         <div className="flex flex-col items-center text-center mb-8">
           <div className="max-w-2xl flex flex-col items-center">
