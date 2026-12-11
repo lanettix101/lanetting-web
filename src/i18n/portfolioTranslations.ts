@@ -45,7 +45,7 @@ export const portfolioTranslations: { en: PortfolioStrings; es: PortfolioStrings
     serviceRelatedTitle: 'Related Projects',
     serviceRelatedDesc: 'Projects where this capability is already implemented, with the repository and the technical breakdown.',
     card: {
-      knowMore: 'Know more',
+      knowMore: 'Learn more',
     },
     detail: {
       back: 'Back to Portfolio',

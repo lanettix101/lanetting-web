@@ -103,7 +103,7 @@ export const portfolioData: Project[] = [
     contactCta: 'hire',
     relatedServices: [],
     featured: true,
-    order: 1,
+    order: 2,
   },
   { //instagram-telegram-bot
     slug: 'instagram-telegram-bot',
@@ -266,7 +266,7 @@ export const portfolioData: Project[] = [
     contactCta: 'license',
     relatedServices: [],
     featured: true,
-    order: 3,
+    order: 1,
     workflow: {
       title: {
         es: 'Automatiza tu busqueda de leads',
@@ -500,7 +500,7 @@ export const portfolioData: Project[] = [
     contactCta: 'hire',
     relatedServices: [],
     featured: true,
-    order: 5,
+    order: 4,
     workflow: {
       title: {
         es: 'Flujo de la simulación',
@@ -967,7 +967,7 @@ export const portfolioData: Project[] = [
     contactCta: 'hire',
     relatedServices: [],
     featured: true,
-    order: 2,
+    order: 5,
     workflows: [
       {
         title: {
@@ -1411,7 +1411,7 @@ export const portfolioData: Project[] = [
     contactCta: 'hire',
     relatedServices: [],
     featured: true,
-    order: 4,
+    order: 3,
     workflow: {
       title: {
         es: 'Flujo de enlace a archivo',

@@ -1,12 +1,9 @@
-let projectDetail: Promise<void> | null = null;
-let portfolio: Promise<void> | null = null;
+import { PortfolioRoute, ProjectDetailRoute } from './portfolioRoutes';
 
 export function preloadProjectDetail() {
-  projectDetail ??= import('../pages/ProjectDetail').then(() => {});
-  return projectDetail;
+  return ProjectDetailRoute.preload();
 }
 
 export function preloadPortfolio() {
-  portfolio ??= import('../pages/Portfolio').then(() => {});
-  return portfolio;
+  return PortfolioRoute.preload();
 }
