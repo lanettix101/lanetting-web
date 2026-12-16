@@ -10,23 +10,39 @@ export default function ProjectLinks({
   githubUrl,
   demoUrl,
   language,
+  projectSlug,
 }: {
   githubUrl?: string;
   demoUrl?: string;
   language: 'es' | 'en';
+  projectSlug: string;
 }) {
   if (!githubUrl && !demoUrl) return null;
 
   return (
     <div className="flex flex-col sm:flex-row gap-3">
       {demoUrl && (
-        <a href={demoUrl} target="_blank" rel="noopener noreferrer" className={PRIMARY}>
+        <a
+          href={demoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-va-event="project_demo_click"
+          data-va-project={projectSlug}
+          className={PRIMARY}
+        >
           <ExternalLink className="h-4 w-4" aria-hidden="true" />
           {language === 'es' ? 'Conoce el proyecto' : 'See it running'}
         </a>
       )}
       {githubUrl && (
-        <a href={githubUrl} target="_blank" rel="noopener noreferrer" className={demoUrl ? SECONDARY : PRIMARY}>
+        <a
+          href={githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-va-event="project_github_click"
+          data-va-project={projectSlug}
+          className={demoUrl ? SECONDARY : PRIMARY}
+        >
           <Github className="h-4 w-4" aria-hidden="true" />
           {language === 'es' ? 'Ver en GitHub' : 'View on GitHub'}
         </a>

@@ -61,6 +61,8 @@ export default function ProjectDetail() {
             to="/portfolio"
             onPointerEnter={preloadPortfolio}
             onFocus={preloadPortfolio}
+            data-va-event="portfolio_open"
+            data-va-source="project_detail"
             className="inline-flex items-center gap-2 self-start rounded-full border border-white/25 bg-black/20 px-4 py-2 text-sm font-medium text-white backdrop-blur-sm hover:border-brand-primary hover:bg-brand-primary hover:text-brand-bg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -77,7 +79,12 @@ export default function ProjectDetail() {
 
       <div className="container mx-auto px-4 py-10 md:py-14">
         <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start">
-          <ProjectLinks githubUrl={project.githubUrl} demoUrl={project.demoUrl} language={language} />
+          <ProjectLinks
+            githubUrl={project.githubUrl}
+            demoUrl={project.demoUrl}
+            language={language}
+            projectSlug={project.slug}
+          />
           <ProjectContact project={project} />
         </div>
 
@@ -160,6 +167,9 @@ export default function ProjectDetail() {
                 <li key={service.id}>
                   <Link
                     to={`/service/${service.slug}`}
+                    data-va-event="service_open"
+                    data-va-service={service.slug}
+                    data-va-source="project_related_services"
                     className="flex items-center gap-2 rounded-md border border-brand-border bg-brand-bg px-4 py-3 text-sm font-medium text-brand-primary hover:border-brand-primary/40 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
                   >
                     <span>{service.title[language] || service.title.en}</span>

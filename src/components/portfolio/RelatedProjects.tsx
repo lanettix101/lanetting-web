@@ -30,6 +30,7 @@ export default function RelatedProjects({ serviceId }: { serviceId: number }) {
             language={language}
             sizes={portfolioCardSizes}
             to={`/portfolio/${project.slug}`}
+            source="related_projects"
           />
         ))}
       </div>

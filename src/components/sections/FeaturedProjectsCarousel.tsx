@@ -12,6 +12,7 @@ import {
   CAROUSEL_HOVER_EXTRA_MS,
 } from '../../data/featuredProjectsConfig';
 import { preloadProjectDetail } from '../../lib/routePreload';
+import { trackEvent } from '../../lib/analytics';
 import {
   heroPinnedSrcSet,
   projectHeroSizes,
@@ -72,6 +73,9 @@ function Slide({ project, language }: { project: Project; language: 'en' | 'es' 
       to={`/portfolio/${project.slug}`}
       onPointerEnter={preloadProjectDetail}
       onFocus={preloadProjectDetail}
+      data-va-event="project_open"
+      data-va-project={project.slug}
+      data-va-source="featured_carousel"
       aria-label={title}
       className="group/slide absolute inset-0 block focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
     >
@@ -108,6 +112,9 @@ function Thumbnail({ project, language }: { project: Project; language: 'en' | '
       to={`/portfolio/${project.slug}`}
       onPointerEnter={preloadProjectDetail}
       onFocus={preloadProjectDetail}
+      data-va-event="project_open"
+      data-va-project={project.slug}
+      data-va-source="featured_carousel"
       aria-label={title}
       className="group/thumb relative block h-full w-full overflow-hidden rounded-lg border-2 border-brand-primary bg-brand-surface transition-colors hover:border-brand-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
     >
@@ -147,8 +154,16 @@ export default function FeaturedProjectsCarousel({ language, ariaLabel }: Featur
   const prevLabel = t.portfolioCarousel.prev;
   const nextLabel = t.portfolioCarousel.next;
 
-  const next = () => setActiveIndex((prev) => (prev + 1) % projects.length);
-  const prev = () => setActiveIndex((prev) => (prev - 1 + projects.length) % projects.length);
+  const next = () => {
+    const target = (activeIndex + 1) % projects.length;
+    setActiveIndex(target);
+    trackEvent('carousel_navigate', { carousel: 'featured_projects', direction: 'next' });
+  };
+  const prev = () => {
+    const target = (activeIndex - 1 + projects.length) % projects.length;
+    setActiveIndex(target);
+    trackEvent('carousel_navigate', { carousel: 'featured_projects', direction: 'prev' });
+  };
 
   const thumbnails = Array.from(
     { length: Math.min(THUMBNAIL_COUNT, Math.max(0, projects.length - 1)) },

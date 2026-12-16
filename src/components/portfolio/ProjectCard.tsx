@@ -17,9 +17,18 @@ interface ProjectCardProps {
   to?: string;
   className?: string;
   priority?: boolean;
+  source?: string;
 }
 
-export default function ProjectCard({ project, language, sizes, to, className = '', priority = false }: ProjectCardProps) {
+export default function ProjectCard({
+  project,
+  language,
+  sizes,
+  to,
+  className = '',
+  priority = false,
+  source = 'project_card',
+}: ProjectCardProps) {
   const title = project.title[language] || project.title.en;
   const category = project.category[language] || project.category.en;
   const summary = project.summary[language] || project.summary.en;
@@ -67,6 +76,9 @@ export default function ProjectCard({ project, language, sizes, to, className = 
       to={to}
       onPointerEnter={preloadProjectDetail}
       onFocus={preloadProjectDetail}
+      data-va-event="project_open"
+      data-va-project={project.slug}
+      data-va-source={source}
       className={`${FOCUS} ${className} h-full`}
     >
       {body}

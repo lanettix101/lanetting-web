@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState } from 'react';
 import { translations } from './translations';
+import { trackEvent } from '../lib/analytics';
 
 type Language = 'en' | 'es';
 
@@ -12,10 +13,12 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export const LanguageProvider = ({ children }: { children: React.ReactNode }) => {
-  const [language, setLanguage] = useState<Language>('en'); // Default to English
+  const [language, setLanguage] = useState<Language>('en');
 
   const toggleLanguage = () => {
-    setLanguage(prev => prev === 'en' ? 'es' : 'en');
+    const next = language === 'en' ? 'es' : 'en';
+    trackEvent('language_toggle', { from: language, to: next });
+    setLanguage(next);
   };
 
   return (

@@ -10,6 +10,8 @@ export default function PortfolioPromoCard() {
   return (
     <Link
       to="/portfolio"
+      data-va-event="portfolio_open"
+      data-va-source="services_carousel"
       className="flex-none w-[85%] md:w-[calc(33.333%-1rem)] snap-start rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary group"
     >
       <article className="h-full bg-brand-surface border border-brand-border rounded-lg overflow-hidden group flex flex-col justify-between hover:border-brand-primary/40 transition-colors shadow-xs">

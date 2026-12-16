@@ -9,6 +9,8 @@ export default function WhatsAppButton() {
       href={contactInfo.whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
+      data-va-event="contact_whatsapp_click"
+      data-va-source="floating_button"
       className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 bg-brand-surface border-2 border-brand-border text-brand-primary rounded-full shadow-lg hover:scale-110 hover:border-brand-primary hover:bg-brand-primary hover:text-brand-bg transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
       aria-label={language === 'en' ? 'Contact on WhatsApp' : 'Escríbeme por WhatsApp'}
     >

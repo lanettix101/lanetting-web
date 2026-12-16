@@ -44,6 +44,7 @@ export default function Portfolio() {
                 sizes={portfolioCardSizes}
                 to={`/portfolio/${project.slug}`}
                 priority={index === 0}
+                source="portfolio_grid"
               />
             ))}
           </div>

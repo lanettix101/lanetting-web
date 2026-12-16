@@ -25,6 +25,7 @@ export const retentionPeriods = {
   enquiries: '12 months',
   clientTechnicalData: '30 days after the engagement ends',
   analytics: '14 months',
+  vercelAnalytics: '1 month',
 } as const;
 
 export const legal: { privacy: LegalDocument; terms: LegalDocument } = {
@@ -36,8 +37,8 @@ export const legal: { privacy: LegalDocument; terms: LegalDocument } = {
       es: 'Política de Privacidad',
     },
     description: {
-      en: 'How Eng. Luis Lanetti handles personal data. This site uses aggregated, cookieless Google Analytics to measure traffic and improve the site; it does not use advertising, profiling or sell data.',
-      es: 'Cómo maneja el Ing. Luis Lanetti los datos personales. Este sitio usa Google Analytics agregado y sin cookies para medir el tráfico y mejorar el sitio; no usa publicidad, perfilado ni vende datos.',
+      en: 'How Eng. Luis Lanetti handles personal data. This site uses aggregated, cookieless analytics from Google Analytics 4 and Vercel Web Analytics to measure traffic and improve the site; it does not use advertising, profiling or sell data.',
+      es: 'Cómo maneja el Ing. Luis Lanetti los datos personales. Este sitio usa analítica agregada y sin cookies de Google Analytics 4 y Vercel Web Analytics para medir el tráfico y mejorar el sitio; no usa publicidad, perfilado ni vende datos.',
     },
     sections: [
       {
@@ -80,29 +81,36 @@ export const legal: { privacy: LegalDocument; terms: LegalDocument } = {
           {
             kind: 'p',
             text: {
-              en: 'The analytics tag records aggregated usage data: the page visited, the referring page, the language, the browser and device type, the approximate location derived from the IP address, and interactions such as clicks or the use of navigation. I do not receive your name, email address or any other directly identifying information from it, and the site has no forms or accounts that could associate that data with you.',
-              es: 'La etiqueta de analítica registra datos de uso agregados: la página visitada, la página de referencia, el idioma, el tipo de navegador y dispositivo, la ubicación aproximada derivada de la dirección IP y las interacciones, como clics o el uso de la navegación. No recibo tu nombre, dirección de correo ni ningún otro dato que te identifique directamente a través de ella, y el sitio no tiene formularios ni cuentas que puedan asociar esos datos contigo.',
+              en: 'It also uses Vercel Web Analytics, provided by Vercel Inc., the company that hosts this site. Vercel Web Analytics records aggregated page views and interactions without cookies. Visitors are identified only by a hash created from the request, and the visitor session is discarded after 24 hours; it does not track you across other websites and I only see aggregate statistics.',
+              es: 'También usa Vercel Web Analytics, prestado por Vercel Inc., la empresa que aloja este sitio. Vercel Web Analytics registra páginas vistas e interacciones agregadas sin cookies. Los visitantes se identifican solo mediante un hash creado a partir de la solicitud, y la sesión de visitante se descarta a las 24 horas; no te rastrea en otros sitios y solo veo estadísticas agregadas.',
+            },
+          },
+          {
+            kind: 'p',
+            text: {
+              en: 'Both analytics services record aggregated usage data: the page visited, the referring page, the language, the browser and device type, the approximate location derived from the IP address, the event timestamp, and interactions such as clicks or the use of navigation. Vercel Web Analytics also identifies visitor sessions with a hash created from the request, and those sessions are discarded after 24 hours. I do not receive your name, email address or any other directly identifying information from either service, and the site has no forms or accounts that could associate that data with you.',
+              es: 'Ambos servicios de analítica registran datos de uso agregados: la página visitada, la página de referencia, el idioma, el tipo de navegador y dispositivo, la ubicación aproximada derivada de la dirección IP, la marca de tiempo del evento y las interacciones, como clics o el uso de la navegación. Vercel Web Analytics identifica además las sesiones de visitante con un hash creado a partir de la solicitud, y esas sesiones se descartan a las 24 horas. No recibo tu nombre, dirección de correo ni ningún otro dato que te identifique directamente a través de ninguno de los dos servicios, y el sitio no tiene formularios ni cuentas que puedan asociar esos datos contigo.',
             },
           },
           {
             kind: 'note',
             text: {
-              en: 'Google Consent Mode v2 is configured with analytics storage denied by default. As a result, Google Analytics does not set _ga or _ga_* cookies and does not store identifiers on your device. If this configuration ever changes, this policy will be updated and any required consent will be requested before a cookie is set.',
-              es: 'Google Consent Mode v2 está configurado con el almacenamiento de analítica denegado por defecto. Como resultado, Google Analytics no instala las cookies _ga ni _ga_* y no almacena identificadores en tu dispositivo. Si esta configuración cambia, esta política se actualizará y se solicitará el consentimiento necesario antes de instalar cualquier cookie.',
+              en: 'Google Consent Mode v2 is configured with analytics storage denied by default. As a result, Google Analytics does not set _ga or _ga_* cookies and does not store identifiers on your device. Vercel Web Analytics does not use cookies or persistent identifiers. If either configuration ever changes, this policy will be updated and any required consent will be requested before a cookie is set.',
+              es: 'Google Consent Mode v2 está configurado con el almacenamiento de analítica denegado por defecto. Como resultado, Google Analytics no instala las cookies _ga ni _ga_* y no almacena identificadores en tu dispositivo. Vercel Web Analytics no usa cookies ni identificadores persistentes. Si cualquiera de estas configuraciones cambia, esta política se actualizará y se solicitará el consentimiento necesario antes de instalar cualquier cookie.',
             },
           },
           {
             kind: 'p',
             text: {
-              en: 'The legal basis for this analytics is my legitimate interest in measuring and improving the website. You can object at any time by blocking googletagmanager.com and google-analytics.com in your browser or content blocker, by disabling JavaScript, or by using Google\'s Analytics opt-out browser add-on.',
-              es: 'La base legal de esta analítica es mi interés legítimo en medir y mejorar el sitio web. Puedes oponerte en cualquier momento bloqueando googletagmanager.com y google-analytics.com en tu navegador o bloqueador de contenido, desactivando JavaScript o usando el complemento de inhabilitación de Google Analytics.',
+              en: 'The legal basis for this analytics is my legitimate interest in measuring and improving the website. You can object at any time by blocking googletagmanager.com, google-analytics.com and the Vercel analytics endpoint (/_vercel/insights) in your browser or content blocker, by disabling JavaScript, or by using Google\'s Analytics opt-out browser add-on.',
+              es: 'La base legal de esta analítica es mi interés legítimo en medir y mejorar el sitio web. Puedes oponerte en cualquier momento bloqueando googletagmanager.com, google-analytics.com y el endpoint de analítica de Vercel (/_vercel/insights) en tu navegador o bloqueador de contenido, desactivando JavaScript o usando el complemento de inhabilitación de Google Analytics.',
             },
           },
           {
             kind: 'p',
             text: {
-              en: 'Beyond the analytics tag, the site:',
-              es: 'Aparte de la etiqueta de analítica, el sitio:',
+              en: 'Beyond these analytics services, the site:',
+              es: 'Aparte de estos servicios de analítica, el sitio:',
             },
           },
           {
@@ -133,8 +141,8 @@ export const legal: { privacy: LegalDocument; terms: LegalDocument } = {
           {
             kind: 'p',
             text: {
-              en: 'These are not intentions but verifiable facts: the site is built from open source libraries and its full source is inspectable. The privacy check in the build verifies that the only external analytics script is the Google tag described here and that no other tracker or client-side storage is present.',
-              es: 'No son intenciones sino hechos verificables: el sitio está construido con librerías de código abierto y su código fuente es inspeccionable. La comprobación de privacidad del build verifica que el único script externo de analítica es la etiqueta de Google descrita aquí y que no hay ningún otro rastreador ni almacenamiento del lado del cliente.',
+              en: 'These are not intentions but verifiable facts: the site is built from open source libraries and its full source is inspectable. The privacy check in the build verifies that the only analytics scripts are the Google tag and Vercel Web Analytics described here, and that no other tracker or client-side storage is present.',
+              es: 'No son intenciones sino hechos verificables: el sitio está construido con librerías de código abierto y su código fuente es inspeccionable. La comprobación de privacidad del build verifica que los únicos scripts de analítica son la etiqueta de Google y Vercel Web Analytics descritos aquí, y que no hay ningún otro rastreador ni almacenamiento del lado del cliente.',
             },
           },
         ],
@@ -286,8 +294,8 @@ export const legal: { privacy: LegalDocument; terms: LegalDocument } = {
                 es: 'Google LLC, Estados Unidos, por la cuenta de correo en la que se gestionan las consultas y la correspondencia con clientes, y por Google Tag Manager y Google Analytics;',
               },
               {
-                en: 'Vercel Inc., United States, for the hosting of this website;',
-                es: 'Vercel Inc., Estados Unidos, por el alojamiento de este sitio web;',
+                en: 'Vercel Inc., United States, for the hosting of this website and for Vercel Web Analytics;',
+                es: 'Vercel Inc., Estados Unidos, por el alojamiento de este sitio web y por Vercel Web Analytics;',
               },
               {
                 en: 'GitHub, Inc., United States, only to serve the redirect from the previous address of this website;',
@@ -306,8 +314,8 @@ export const legal: { privacy: LegalDocument; terms: LegalDocument } = {
           {
             kind: 'p',
             text: {
-              en: 'For email, scheduling and messaging, these transfers are necessary to deliver the service you asked for, which is the legal basis for making them. For hosting, the transfer is necessary to deliver the site you requested; Vercel processes technical request data as described in its privacy notice. For analytics, the transfer is based on my legitimate interest in measuring and improving the site; Google relies on the EU-US Data Privacy Framework and standard contractual clauses for transfers from the European Economic Area. The data is not used for any other purpose and I do not sell or share personal data with third parties for their own benefit. I will apply appropriate safeguards in any engagement with a client established in the European Economic Area.',
-              es: 'Para el correo, la agenda y la mensajería, estos envíos son necesarios para prestar el servicio solicitado, que es la base jurídica para efectuarlos. Para el alojamiento, la transferencia es necesaria para entregar el sitio solicitado; Vercel procesa los datos técnicos de la solicitud conforme a su declaración de privacidad. Para la analítica, el envío se basa en mi interés legítimo en medir y mejorar el sitio; Google se ampara en el Marco de Privacidad de Datos entre la UE y EE. UU. y en cláusulas contractuales tipo para las transferencias desde el Espacio Económico Europeo. Los datos no se utilizan para ningún otro fin y no vendo ni comparto datos personales con terceros para su propio beneficio. Aplicaré las salvaguardas adecuadas en cualquier relación con un cliente establecido en el Espacio Económico Europeo.',
+              en: 'For email, scheduling and messaging, these transfers are necessary to deliver the service you asked for, which is the legal basis for making them. For hosting, the transfer is necessary to deliver the site you requested; Vercel processes technical request data as described in its privacy notice. For analytics, the transfer is based on my legitimate interest in measuring and improving the site; Google relies on the EU-US Data Privacy Framework and standard contractual clauses for transfers from the European Economic Area, and Vercel processes the analytics data under its own privacy notice. The data is not used for any other purpose and I do not sell or share personal data with third parties for their own benefit. I will apply appropriate safeguards in any engagement with a client established in the European Economic Area.',
+              es: 'Para el correo, la agenda y la mensajería, estos envíos son necesarios para prestar el servicio solicitado, que es la base jurídica para efectuarlos. Para el alojamiento, la transferencia es necesaria para entregar el sitio solicitado; Vercel procesa los datos técnicos de la solicitud conforme a su declaración de privacidad. Para la analítica, el envío se basa en mi interés legítimo en medir y mejorar el sitio; Google se ampara en el Marco de Privacidad de Datos entre la UE y EE. UU. y en cláusulas contractuales tipo para las transferencias desde el Espacio Económico Europeo, y Vercel procesa los datos analíticos conforme a su propia declaración de privacidad. Los datos no se utilizan para ningún otro fin y no vendo ni comparto datos personales con terceros para su propio beneficio. Aplicaré las salvaguardas adecuadas en cualquier relación con un cliente establecido en el Espacio Económico Europeo.',
             },
           },
         ],
@@ -327,8 +335,8 @@ export const legal: { privacy: LegalDocument; terms: LegalDocument } = {
                 es: `Datos recopilados por este sitio web: ninguno directamente; la única información sobre visitantes es la analítica agregada y sin cookies descrita arriba.`,
               },
               {
-                en: `Analytics: aggregated usage data retained by Google for up to ${retentionPeriods.analytics}; no cookies or persistent identifiers are stored on your device.`,
-                es: `Analítica: datos de uso agregados retenidos por Google hasta ${retentionPeriods.analytics}; no se almacenan cookies ni identificadores persistentes en tu dispositivo.`,
+                en: `Analytics: aggregated usage data retained by Google for up to ${retentionPeriods.analytics}; Vercel keeps only aggregated statistics, identifies visitors with a hash whose session is discarded after 24 hours, and its reporting window on the current Hobby plan is ${retentionPeriods.vercelAnalytics}. No cookies or persistent identifiers are stored on your device.`,
+                es: `Analítica: datos de uso agregados retenidos por Google hasta ${retentionPeriods.analytics}; Vercel conserva solo estadísticas agregadas, identifica a los visitantes con un hash cuya sesión se descarta a las 24 horas, y su ventana de informes en el plan Hobby actual es ${retentionPeriods.vercelAnalytics}. No se almacenan cookies ni identificadores persistentes en tu dispositivo.`,
               },
               {
                 en: `Enquiries and project correspondence: ${retentionPeriods.enquiries}, after which I delete them.`,
@@ -370,8 +378,8 @@ export const legal: { privacy: LegalDocument; terms: LegalDocument } = {
           {
             kind: 'p',
             text: {
-              en: 'You can normally ask me to confirm whether I hold data about you, to correct it or to delete it. Because the site has no forms or accounts, there is normally nothing held about you beyond the aggregated analytics described above, which is kept by Google and not by me. If your data is held by one of the services listed above — for example a Calendly booking or a WhatsApp conversation — you must direct that request to that service, and I will assist you with a correction or deletion I am authorised to make. You can also object to the analytics at any time by blocking googletagmanager.com and google-analytics.com in your browser or content blocker, by disabling JavaScript, or by using Google\'s Analytics opt-out browser add-on.',
-              es: 'Puedes pedirme que confirme si tengo datos sobre ti, que los corrija o que los elimine. Como el sitio no tiene formularios ni cuentas, normalmente no hay nada almacenado sobre ti más allá de la analítica agregada descrita arriba, que está retenida por Google y no por mí. Si tus datos están en poder de alguno de los servicios indicados arriba (por ejemplo una reserva en Calendly o una conversación en WhatsApp) debes dirigir la solicitud a ese servicio, y yo te ayudaré con la corrección o eliminación que me esté autorizado a realizar. También puedes oponerte a la analítica en cualquier momento bloqueando googletagmanager.com y google-analytics.com en tu navegador o bloqueador de contenido, desactivando JavaScript o usando el complemento de inhabilitación de Google Analytics.',
+              en: 'You can normally ask me to confirm whether I hold data about you, to correct it or to delete it. Because the site has no forms or accounts, there is normally nothing held about you beyond the aggregated analytics described above, which is kept by Google and Vercel and not by me. If your data is held by one of the services listed above — for example a Calendly booking or a WhatsApp conversation — you must direct that request to that service, and I will assist you with a correction or deletion I am authorised to make. You can also object to the analytics at any time by blocking googletagmanager.com, google-analytics.com and the Vercel analytics endpoint (/_vercel/insights) in your browser or content blocker, by disabling JavaScript, or by using Google\'s Analytics opt-out browser add-on.',
+              es: 'Puedes pedirme que confirme si tengo datos sobre ti, que los corrija o que los elimine. Como el sitio no tiene formularios ni cuentas, normalmente no hay nada almacenado sobre ti más allá de la analítica agregada descrita arriba, que está retenida por Google y Vercel y no por mí. Si tus datos están en poder de alguno de los servicios indicados arriba (por ejemplo una reserva en Calendly o una conversación en WhatsApp) debes dirigir la solicitud a ese servicio, y yo te ayudaré con la corrección o eliminación que me esté autorizado a realizar. También puedes oponerte a la analítica en cualquier momento bloqueando googletagmanager.com, google-analytics.com y el endpoint de analítica de Vercel (/_vercel/insights) en tu navegador o bloqueador de contenido, desactivando JavaScript o usando el complemento de inhabilitación de Google Analytics.',
             },
           },
           {

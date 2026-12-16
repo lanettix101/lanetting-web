@@ -43,6 +43,8 @@ export default function Platforms() {
               <a
                 key={platform.name}
                 href={meta.link}
+                data-va-event="platform_click"
+                data-va-platform={platform.name.toLowerCase()}
                 className="group block bg-brand-bg border border-brand-border rounded-xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-primary hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
               >
                 <div className="flex items-start gap-6">

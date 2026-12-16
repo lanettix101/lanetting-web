@@ -5,6 +5,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { servicesData } from '../../data/servicesData';
 import { serviceImageSrcSet, serviceCardSizes } from '../../data/serviceImages';
 import PortfolioPromoCard from '../portfolio/PortfolioPromoCard';
+import { trackEvent } from '../../lib/analytics';
 
 export default function Services() {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -32,6 +33,7 @@ export default function Services() {
     if (scrollRef.current) {
       const amount = direction === 'left' ? -320 : 320;
       scrollRef.current.scrollBy({ left: amount, behavior: 'smooth' });
+      trackEvent('carousel_navigate', { carousel: 'services', direction });
     }
   };
 

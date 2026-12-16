@@ -90,6 +90,9 @@ export default function ServiceDetail() {
       <div className="flex items-center justify-between gap-4 mb-8">
         <Link
           to="/#services"
+          data-va-event="cta_click"
+          data-va-cta="back_to_services"
+          data-va-location="service_detail"
           className="inline-flex items-center text-brand-accent hover:text-brand-primary font-medium text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary rounded-sm"
         >
           <ArrowLeft className="w-4 h-4 mr-2" /> {t.serviceDetail.back}
@@ -221,6 +224,9 @@ export default function ServiceDetail() {
             <div className="flex flex-wrap gap-4">
               <Link
                 to="/#contact"
+                data-va-event="cta_click"
+                data-va-cta="book_meeting"
+                data-va-location="service_detail"
                 className="inline-flex items-center px-6 py-3 bg-white text-brand-primary dark:bg-brand-primary dark:text-white rounded-lg font-semibold text-sm hover:opacity-90 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2"
               >
                 <Calendar className="w-4 h-4 mr-2" />
@@ -228,6 +234,9 @@ export default function ServiceDetail() {
               </Link>
               <Link
                 to="/#platforms"
+                data-va-event="cta_click"
+                data-va-cta="view_platforms"
+                data-va-location="service_detail"
                 className="inline-flex items-center px-6 py-3 bg-transparent border border-white/40 dark:border-brand-border text-white dark:text-brand-primary rounded-lg font-semibold text-sm hover:bg-white/10 dark:hover:bg-brand-bg transition-colors"
               >
                 {t.serviceDetail.viewOnMarketplaces}
@@ -245,6 +254,9 @@ export default function ServiceDetail() {
           {prevService && (
             <Link
               to={`/service/${prevService.slug}`}
+              data-va-event="service_navigate"
+              data-va-service={prevService.slug}
+              data-va-direction="prev"
               className="p-4 bg-brand-surface border border-brand-border rounded-lg hover:border-brand-primary/40 transition-colors group flex items-center gap-3"
             >
               <ArrowLeft className="w-4 h-4 text-brand-accent group-hover:-translate-x-1 transition-transform" />
@@ -260,6 +272,9 @@ export default function ServiceDetail() {
           {nextService && (
             <Link
               to={`/service/${nextService.slug}`}
+              data-va-event="service_navigate"
+              data-va-service={nextService.slug}
+              data-va-direction="next"
               className="p-4 bg-brand-surface border border-brand-border rounded-lg hover:border-brand-primary/40 transition-colors group flex items-center justify-between gap-3 text-right"
             >
               <div className="overflow-hidden w-full">

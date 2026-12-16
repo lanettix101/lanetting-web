@@ -294,7 +294,7 @@ export function renderSeoHead(meta: DocumentMeta): string {
     metaTag('name', 'twitter:description', resolved.description),
     metaTag('name', 'twitter:url', resolved.canonical),
     metaTag('name', 'twitter:image', resolved.ogImage),
-    '  <meta name="google-site-verification" content="uk_aQtH7HwtmDmcbfwFCIufc7H8femUbMquUPA5XJxo" />',
+    '  <meta name="google-site-verification" content="JLFq9atdpOpg9HwuB4Iuy0urJrsKYyckUqQd9E-iFRs" />',
   );
 
   if (resolved.structuredData) {

@@ -5,6 +5,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { portfolioTranslations } from '../../i18n/portfolioTranslations';
 import { contactInfo } from '../../data/contactInfo';
 import type { Project } from '../../data/portfolioData';
+import { trackEvent } from '../../lib/analytics';
 
 const BUTTON =
   'flex w-full sm:w-auto items-center justify-center gap-2 px-6 py-3 font-medium rounded-lg transition-all border border-brand-border bg-brand-surface text-brand-primary hover:border-brand-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary';
@@ -49,7 +50,10 @@ export default function ProjectContact({ project }: { project: Project }) {
     <div ref={containerRef} className="relative">
       <button
         type="button"
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => {
+          if (!open) trackEvent('project_contact_open', { intent: isHire ? 'hire' : 'license' });
+          setOpen((value) => !value);
+        }}
         aria-expanded={open}
         aria-controls={`project-contact-${project.slug}`}
         className={BUTTON}
@@ -75,11 +79,25 @@ export default function ProjectContact({ project }: { project: Project }) {
           >
             <p className="text-sm text-brand-text/80 mb-3 text-justify">{isHire ? t.hirePitch : t.licensePitch}</p>
             <div className="flex flex-col gap-2">
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={OPTION}>
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-va-event="contact_whatsapp_click"
+                data-va-source="project_contact"
+                data-va-project={project.slug}
+                className={OPTION}
+              >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 {t.whatsapp}
               </a>
-              <a href={mailHref} className={OPTION}>
+              <a
+                href={mailHref}
+                data-va-event="contact_email_click"
+                data-va-source="project_contact"
+                data-va-project={project.slug}
+                className={OPTION}
+              >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 {t.email}
               </a>

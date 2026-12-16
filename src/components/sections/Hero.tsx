@@ -43,6 +43,9 @@ export default function Hero() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center pb-15">
             <Link
               to="/#contact"
+              data-va-event="cta_click"
+              data-va-cta="book_meeting"
+              data-va-location="hero"
               className="inline-flex items-center justify-center px-6 py-3 bg-brand-primary text-brand-bg font-medium rounded-md hover:opacity-90 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
             >
               {t.hero.book}
@@ -50,6 +53,9 @@ export default function Hero() {
             </Link>
             <Link
               to="/#services"
+              data-va-event="cta_click"
+              data-va-cta="view_services"
+              data-va-location="hero"
               className="inline-flex items-center justify-center px-6 py-3 bg-brand-surface border border-brand-border text-brand-text font-medium rounded-md hover:bg-brand-border/50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
             >
               {t.hero.viewServices}

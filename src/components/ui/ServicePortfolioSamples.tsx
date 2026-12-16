@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ExternalLink, Play, Image as ImageIcon, Code2, CheckCircle2, Maximize2, X, Globe } from 'lucide-react';
 import { MediaSample } from '../../data/servicesData';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { trackEvent } from '../../lib/analytics';
 
 interface ServicePortfolioSamplesProps {
   samples?: MediaSample[];
@@ -51,7 +52,10 @@ export default function ServicePortfolioSamples({ samples }: ServicePortfolioSam
             {tabs.map((tab) => (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id as any)}
+                onClick={() => {
+                  setActiveTab(tab.id as any);
+                  trackEvent('sample_filter', { filter: tab.id });
+                }}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md transition-all ${activeTab === tab.id
                     ? 'bg-brand-surface text-brand-primary shadow-xs font-semibold border border-brand-border'
                     : 'text-brand-accent hover:text-brand-primary'
@@ -98,6 +102,9 @@ export default function ServicePortfolioSamples({ samples }: ServicePortfolioSam
                       href={sample.url}
                       target="_blank"
                       rel="noopener noreferrer"
+                      data-va-event="sample_open"
+                      data-va-sample={sample.id}
+                      data-va-type={sample.type}
                       className="text-xs text-brand-accent hover:text-brand-primary inline-flex items-center gap-1 font-mono transition-colors"
                       title={language === 'es' ? 'Abrir en pestaña nueva' : 'Open in new tab'}
                     >
@@ -168,7 +175,13 @@ export default function ServicePortfolioSamples({ samples }: ServicePortfolioSam
                 key={sample.id}
                 className="bg-brand-surface border border-brand-border rounded-lg overflow-hidden shadow-sm flex flex-col group hover:border-brand-primary/40 transition-colors"
               >
-                <div className="relative aspect-[4/3] bg-brand-bg overflow-hidden cursor-pointer" onClick={() => setSelectedImage(sample)}>
+                <div
+                  className="relative aspect-[4/3] bg-brand-bg overflow-hidden cursor-pointer"
+                  onClick={() => {
+                    setSelectedImage(sample);
+                    trackEvent('sample_open', { sample: sample.id, type: 'image' });
+                  }}
+                >
                   <img
                     src={sample.url}
                     alt={sampleTitle}
@@ -196,7 +209,10 @@ export default function ServicePortfolioSamples({ samples }: ServicePortfolioSam
                     <p className="text-sm text-brand-text/75">{sampleDesc}</p>
                   </div>
                   <button
-                    onClick={() => setSelectedImage(sample)}
+                    onClick={() => {
+                      setSelectedImage(sample);
+                      trackEvent('sample_open', { sample: sample.id, type: 'image' });
+                    }}
                     className="mt-4 text-xs font-medium text-brand-primary hover:underline self-start inline-flex items-center gap-1"
                   >
                     {language === 'es' ? 'Ver en tamaño completo' : 'View full image'} <Maximize2 className="w-3 h-3" />
@@ -213,6 +229,9 @@ export default function ServicePortfolioSamples({ samples }: ServicePortfolioSam
                 href={sample.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-va-event="sample_open"
+                data-va-sample={sample.id}
+                data-va-type={sample.type}
                 className="bg-brand-surface border border-brand-border rounded-lg p-5 shadow-sm flex flex-col justify-between hover:border-brand-primary/50 hover:shadow-md transition-all group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
               >
                 <div>

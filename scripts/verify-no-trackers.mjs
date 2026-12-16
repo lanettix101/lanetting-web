@@ -11,6 +11,8 @@ const DECLARED_ANALYTICS_IDS = [
 
 const GTM_SCRIPT_URL = 'https://www.googletagmanager.com/gtm.js?id=GTM-WPS5B4T4';
 
+const DECLARED_VERCEL_ANALYTICS = '/_vercel/insights/script.js';
+
 const DECLARED_CONSENT =
   /<script>\s*window\.dataLayer = window\.dataLayer \|\| \[\];[\s\S]*?gtag\('js', new Date\(\)\);\s*<\/script>/;
 const DECLARED_GTM_LOADER =
@@ -34,8 +36,6 @@ const BANNED_SIGNATURES = [
   ['google-analytics.com/j/collect', 'Google Analytics collect'],
   ['google-analytics.com/analytics.js', 'Google Analytics script'],
   ['google-analytics.com/ga.js', 'Google Analytics script'],
-  ['gtag(', 'gtag() analytics call'],
-  ['dataLayer', 'GTM dataLayer'],
   ['plausible.io', 'Plausible'],
   ['umami.is', 'Umami'],
   ['matomo', 'Matomo'],
@@ -130,11 +130,37 @@ function checkDeclaredAnalytics() {
     if (!privacyHtml.includes('Google Analytics')) {
       failures.push('dist/privacy.html: does not disclose Google Analytics.');
     }
+    if (!privacyHtml.includes('Vercel Web Analytics')) {
+      failures.push('dist/privacy.html: does not disclose Vercel Web Analytics.');
+    }
     if (!/(cookieless|sin cookies|Consent Mode)/i.test(privacyHtml)) {
       failures.push('dist/privacy.html: does not describe cookieless analytics / Consent Mode.');
     }
   } else {
     failures.push('dist/privacy.html is missing — cannot verify the analytics disclosure.');
+  }
+
+  const landingMailPath = join(DIST, 'landing-mail', 'index.html');
+  if (!existsSync(landingMailPath)) {
+    failures.push('dist/landing-mail/index.html is missing — cannot verify the landing-mail analytics.');
+  } else {
+    const landingMailHtml = readFileSync(landingMailPath, 'utf8');
+    if (!landingMailHtml.includes(DECLARED_VERCEL_ANALYTICS)) {
+      failures.push(`dist/landing-mail/index.html: missing declared Vercel analytics script ${DECLARED_VERCEL_ANALYTICS}.`);
+    }
+  }
+
+  const assetsDir = join(DIST, 'assets');
+  const bundles = existsSync(assetsDir)
+    ? readdirSync(assetsDir).filter((file) => extname(file) === '.js')
+    : [];
+  const bundleDeclaresVercel = bundles.some((file) =>
+    readFileSync(join(assetsDir, file), 'utf8').includes(DECLARED_VERCEL_ANALYTICS)
+  );
+  if (!bundleDeclaresVercel) {
+    failures.push(
+      `dist/assets: no built bundle references ${DECLARED_VERCEL_ANALYTICS} — the React analytics component is not wired.`
+    );
   }
 }
 
@@ -183,9 +209,10 @@ function main() {
     console.error(`\n  PRIVACY CHECK FAILED — ${failures.length} problem(s):\n`);
     for (const f of failures) console.error(`    - ${f}`);
     console.error(
-      '  Only the declared Google analytics may appear in the build (GTM-WPS5B4T4,' +
-        ' G-JNBB273KL6). Any other tracker, client-side storage or external subresource' +
-        ' must be removed or explicitly declared here and in src/content/legal.ts.'
+      '  Only the declared Google and Vercel analytics may appear in the build' +
+        ' (GTM-WPS5B4T4, G-JNBB273KL6, /_vercel/insights/script.js). Any other tracker,' +
+        ' client-side storage or external subresource must be removed or explicitly' +
+        ' declared here and in src/content/legal.ts.'
     );
     process.exit(1);
   }

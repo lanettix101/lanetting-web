@@ -16,19 +16,19 @@ export default function Footer() {
     <footer className="mt-5 pt-0 pb-3 border-t border-brand-border">
       <div className="container mx-auto px-4 max-w-4xl flex flex-col items-center gap-6">
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-          <a href={contactInfo.social.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-brand-text font-medium hover:text-brand-primary transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary rounded-sm">
+          <a href={contactInfo.social.github} target="_blank" rel="noopener noreferrer" data-va-event="social_click" data-va-network="github" className="flex items-center gap-2 text-brand-text font-medium hover:text-brand-primary transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary rounded-sm">
             <Github className="w-5 h-5" />
             <span className="text-sm">Lanettix101</span>
           </a>
-          <a href={contactInfo.social.instagram} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-brand-text font-medium hover:text-brand-primary transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary rounded-sm">
+          <a href={contactInfo.social.instagram} target="_blank" rel="noopener noreferrer" data-va-event="social_click" data-va-network="instagram" className="flex items-center gap-2 text-brand-text font-medium hover:text-brand-primary transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary rounded-sm">
             <Instagram className="w-5 h-5" />
             <span className="text-sm">@lanetting_</span>
           </a>
-          <a href={contactInfo.social.telegram} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-brand-text font-medium hover:text-brand-primary transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary rounded-sm">
+          <a href={contactInfo.social.telegram} target="_blank" rel="noopener noreferrer" data-va-event="social_click" data-va-network="telegram" className="flex items-center gap-2 text-brand-text font-medium hover:text-brand-primary transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary rounded-sm">
             <Telegram className="w-5 h-5" />
             <span className="text-sm">@Luiggilr</span>
           </a>
-          <a href={contactInfo.social.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-brand-text font-medium hover:text-brand-primary transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary rounded-sm">
+          <a href={contactInfo.social.linkedin} target="_blank" rel="noopener noreferrer" data-va-event="social_click" data-va-network="linkedin" className="flex items-center gap-2 text-brand-text font-medium hover:text-brand-primary transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary rounded-sm">
             <Linkedin className="w-5 h-5" />
             <span className="text-sm">Luis Lanetti</span>
           </a>

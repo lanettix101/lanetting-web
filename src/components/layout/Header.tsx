@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { preloadPortfolio } from '../../lib/routePreload';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { trackEvent } from '../../lib/analytics';
 
 export default function Header() {
   const [isDark, setIsDark] = useState(false);
@@ -29,6 +30,7 @@ export default function Header() {
     if (isRetro) {
       setIsRetro(false);
       setClickCount(0);
+      trackEvent('theme_change', { theme: isDark ? 'dark' : 'light' });
       return;
     }
 
@@ -36,9 +38,11 @@ export default function Header() {
     if (newCount === 5) {
       setIsRetro(true);
       setClickCount(0);
+      trackEvent('theme_change', { theme: 'retro' });
     } else {
       setClickCount(newCount);
       setIsDark(!isDark);
+      trackEvent('theme_change', { theme: isDark ? 'light' : 'dark' });
     }
   };
 

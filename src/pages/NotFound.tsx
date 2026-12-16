@@ -1,16 +1,23 @@
-import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowLeft, Terminal } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useScrollToTop } from '../hooks/useScrollToTop';
 import { useLanguage } from '../i18n/LanguageContext';
 import { notFoundMeta } from '../lib/routeMeta';
+import { trackEvent } from '../lib/analytics';
 
 export default function NotFound() {
   const { t, language } = useLanguage();
+  const { pathname } = useLocation();
 
   useDocumentMeta(notFoundMeta(language));
 
   useScrollToTop();
+
+  useEffect(() => {
+    trackEvent('not_found', { path: pathname });
+  }, [pathname]);
 
   return (
     <div className="container mx-auto px-4 py-24 max-w-4xl min-h-[70vh] flex flex-col items-center justify-center text-center">
