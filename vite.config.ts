@@ -34,6 +34,6 @@ function stripUnsupportedCss(): Plugin {
 }
 
 export default defineConfig({
-  base: process.env.GITHUB_ACTIONS ? '/lanetting-web/' : '/',
+  base: '/',
   plugins: [react(), tailwindcss(), stripUnsupportedCss()],
 })

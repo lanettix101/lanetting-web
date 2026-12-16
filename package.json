@@ -17,7 +17,11 @@
     "verify:seo": "node scripts/verify-seo.mjs",
     "verify:markdown": "node scripts/verify-markdown.mjs",
     "verify:legal-claims": "node scripts/verify-legal-claims.mjs",
+    "verify": "npm run verify:privacy && npm run verify:seo && npm run verify:markdown && npm run verify:legal-claims",
     "lint": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.14",

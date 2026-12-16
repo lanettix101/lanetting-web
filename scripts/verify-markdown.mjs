@@ -2,10 +2,10 @@
 
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { SITE_URL } from './site-config.mjs';
 
 const DIST = join(process.cwd(), 'dist');
 const MANIFEST = join(DIST, 'seo-manifest.json');
-const SITE_URL = 'https://lanettix101.github.io/lanetting-web';
 
 const failures = [];
 

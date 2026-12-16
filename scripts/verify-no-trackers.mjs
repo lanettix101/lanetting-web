@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { join, extname } from 'node:path';
+import { SITE_URL } from './site-config.mjs';
 
 const DIST = 'dist';
 
@@ -62,7 +63,7 @@ const SUBRESOURCE_TAGS =
   /<(script|img|iframe|embed|object|source|audio|video|track)\b[^>]*\b(?:src|data)="([^"]*)"/gi;
 const LINK_TAGS = /<link\b[^>]*>/gi;
 
-const SITE_ORIGIN = 'https://lanettix101.github.io';
+const SITE_ORIGIN = new URL(SITE_URL).origin;
 
 function walk(dir, out = []) {
   for (const entry of readdirSync(dir)) {

@@ -1,4 +1,6 @@
-export const SITE_URL = 'https://lanettix101.github.io/lanetting-web';
+import site from '../../site.config.json';
+
+export const SITE_URL = site.url;
 
 export const contactInfo = {
   fullName: 'Luis Antonio de Jesús Lanetti Rodríguez',

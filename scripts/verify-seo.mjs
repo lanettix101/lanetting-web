@@ -1,11 +1,11 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { SITE_URL } from './site-config.mjs';
 
 const ROOT = resolve(process.cwd(), 'dist');
 const MANIFEST = resolve(ROOT, 'seo-manifest.json');
 const SITEMAP_XML = resolve(process.cwd(), 'public', 'sitemap.xml');
-const SITE_URL = 'https://lanettix101.github.io/lanetting-web';
-const STATIC_SITEMAP_PATHS = new Set(['/landing-mail/']);
+const STATIC_SITEMAP_PATHS = new Set(['/landing-mail']);
 
 let failed = false;
 

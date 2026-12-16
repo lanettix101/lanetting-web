@@ -29,7 +29,7 @@ export const retentionPeriods = {
 
 export const legal: { privacy: LegalDocument; terms: LegalDocument } = {
   privacy: {
-    effectiveDate: '2026-12-09',
+    effectiveDate: '2026-12-15',
     command: { en: 'cat /legal/privacy.md', es: 'cat /legal/privacidad.md' },
     title: {
       en: 'Privacy Policy',
@@ -251,15 +251,15 @@ export const legal: { privacy: LegalDocument; terms: LegalDocument } = {
           {
             kind: 'p',
             text: {
-              en: `This site is hosted on GitHub Pages. GitHub, Inc., a company in the United States, serves the files and acts as a processor for the limited purpose of delivering them. Like any web host, GitHub processes technical request data — such as IP address, user agent, requested URL and timestamp — in the course of serving a page, under its own privacy statement and infrastructure security practices.`,
-              es: `Este sitio está alojado en GitHub Pages. GitHub, Inc., empresa con sede en Estados Unidos, sirve los archivos y actúa como encargado del tratamiento únicamente para ese fin. Como cualquier proveedor de hosting, GitHub procesa datos técnicos de la solicitud (como dirección IP, User Agents, URL solicitada y marcas de tiempo) para servir la página, conforme a su propia declaración de privacidad y sus prácticas de seguridad de infraestructura.`,
+              en: `This site is hosted on Vercel Inc., a company in the United States, which serves the files and acts as a processor for the limited purpose of delivering them. Like any web host, Vercel processes technical request data — such as IP address, user agent, requested URL and timestamp — in the course of serving a page, under its own privacy notice and infrastructure security practices. The previous address of this site on GitHub Pages now only redirects here; GitHub, Inc. may process the same technical request data while serving that redirect.`,
+              es: `Este sitio está alojado en Vercel Inc., empresa con sede en Estados Unidos, que sirve los archivos y actúa como encargado del tratamiento únicamente para ese fin. Como cualquier proveedor de hosting, Vercel procesa datos técnicos de la solicitud (como dirección IP, User Agents, URL solicitada y marcas de tiempo) para servir la página, conforme a su propia declaración de privacidad y sus prácticas de seguridad de infraestructura. La dirección anterior de este sitio en GitHub Pages ahora solo redirige aquí; GitHub, Inc. puede procesar esos mismos datos técnicos de la solicitud al servir esa redirección.`,
             },
           },
           {
             kind: 'p',
             text: {
-              en: 'I have no access to GitHub\'s raw logs, no server-side application, no database and no session store. The only visitor information I receive is the aggregated analytics described above; I cannot identify individual visitors from it, and I do not attempt to.',
-              es: 'No tengo acceso a los registros brutos de GitHub, ni al servidor como tal, ni bases de datos asociadas, ni a datos de sesiones. La única información sobre visitantes que recibo es la analítica agregada descrita arriba; no puedo identificar a visitantes individuales a partir de ella, y no lo intento.',
+              en: 'I have no access to Vercel\'s raw logs, no server-side application, no database and no session store. The only visitor information I receive is the aggregated analytics described above; I cannot identify individual visitors from it, and I do not attempt to.',
+              es: 'No tengo acceso a los registros brutos de Vercel, ni al servidor como tal, ni bases de datos asociadas, ni a datos de sesiones. La única información sobre visitantes que recibo es la analítica agregada descrita arriba; no puedo identificar a visitantes individuales a partir de ella, y no lo intento.',
             },
           },
         ],
@@ -286,8 +286,12 @@ export const legal: { privacy: LegalDocument; terms: LegalDocument } = {
                 es: 'Google LLC, Estados Unidos, por la cuenta de correo en la que se gestionan las consultas y la correspondencia con clientes, y por Google Tag Manager y Google Analytics;',
               },
               {
-                en: 'GitHub, Inc., United States, for the hosting of this website;',
-                es: 'GitHub, Inc., Estados Unidos, por el alojamiento de este sitio web;',
+                en: 'Vercel Inc., United States, for the hosting of this website;',
+                es: 'Vercel Inc., Estados Unidos, por el alojamiento de este sitio web;',
+              },
+              {
+                en: 'GitHub, Inc., United States, only to serve the redirect from the previous address of this website;',
+                es: 'GitHub, Inc., Estados Unidos, únicamente para servir la redirección desde la dirección anterior de este sitio web;',
               },
               {
                 en: 'Calendly LLC, United States, and Meta Platforms Ireland Limited, Ireland, for scheduling and messaging;',
@@ -302,8 +306,8 @@ export const legal: { privacy: LegalDocument; terms: LegalDocument } = {
           {
             kind: 'p',
             text: {
-              en: 'For email, scheduling and messaging, these transfers are necessary to deliver the service you asked for, which is the legal basis for making them. For analytics, the transfer is based on my legitimate interest in measuring and improving the site; Google relies on the EU-US Data Privacy Framework and standard contractual clauses for transfers from the European Economic Area. The data is not used for any other purpose and I do not sell or share personal data with third parties for their own benefit. I will apply appropriate safeguards in any engagement with a client established in the European Economic Area.',
-              es: 'Para el correo, la agenda y la mensajería, estos envíos son necesarios para prestar el servicio solicitado, que es la base jurídica para efectuarlos. Para la analítica, el envío se basa en mi interés legítimo en medir y mejorar el sitio; Google se ampara en el Marco de Privacidad de Datos entre la UE y EE. UU. y en cláusulas contractuales tipo para las transferencias desde el Espacio Económico Europeo. Los datos no se utilizan para ningún otro fin y no vendo ni comparto datos personales con terceros para su propio beneficio. Aplicaré las salvaguardas adecuadas en cualquier relación con un cliente establecido en el Espacio Económico Europeo.',
+              en: 'For email, scheduling and messaging, these transfers are necessary to deliver the service you asked for, which is the legal basis for making them. For hosting, the transfer is necessary to deliver the site you requested; Vercel processes technical request data as described in its privacy notice. For analytics, the transfer is based on my legitimate interest in measuring and improving the site; Google relies on the EU-US Data Privacy Framework and standard contractual clauses for transfers from the European Economic Area. The data is not used for any other purpose and I do not sell or share personal data with third parties for their own benefit. I will apply appropriate safeguards in any engagement with a client established in the European Economic Area.',
+              es: 'Para el correo, la agenda y la mensajería, estos envíos son necesarios para prestar el servicio solicitado, que es la base jurídica para efectuarlos. Para el alojamiento, la transferencia es necesaria para entregar el sitio solicitado; Vercel procesa los datos técnicos de la solicitud conforme a su declaración de privacidad. Para la analítica, el envío se basa en mi interés legítimo en medir y mejorar el sitio; Google se ampara en el Marco de Privacidad de Datos entre la UE y EE. UU. y en cláusulas contractuales tipo para las transferencias desde el Espacio Económico Europeo. Los datos no se utilizan para ningún otro fin y no vendo ni comparto datos personales con terceros para su propio beneficio. Aplicaré las salvaguardas adecuadas en cualquier relación con un cliente establecido en el Espacio Económico Europeo.',
             },
           },
         ],

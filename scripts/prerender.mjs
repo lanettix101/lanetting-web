@@ -3,6 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { SITE_URL } from './site-config.mjs';
 
 const root = process.cwd();
 const dist = resolve(root, 'dist');
@@ -126,7 +127,7 @@ console.log(
 
 const manifest = {
   site: {
-    url: 'https://lanettix101.github.io/lanetting-web',
+    url: SITE_URL,
     name: 'Luis Antonio Lanetti R. — Full-Stack Software Engineer',
     description:
       'Full-stack software engineer and automation specialist building modern web applications and custom solutions using React, TypeScript, Node.js, Python, and cloud technologies.',

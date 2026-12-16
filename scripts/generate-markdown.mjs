@@ -2,6 +2,7 @@
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { SITE_URL } from './site-config.mjs';
 
 const DIST = join(process.cwd(), 'dist');
 const MANIFEST = join(DIST, 'seo-manifest.json');
@@ -459,7 +460,7 @@ function toMarkdown(html, route) {
   const contentRoot = main ?? body;
   const context = {
     pagePath: route.path,
-    siteUrl: 'https://lanettix101.github.io/lanetting-web',
+    siteUrl: SITE_URL,
   };
 
   const content = renderBlocks(contentRoot, context).replace(/\n{3,}/g, '\n\n').trim();
@@ -469,7 +470,7 @@ function toMarkdown(html, route) {
     '---',
     `title: ${JSON.stringify(route.title)}`,
     `description: ${JSON.stringify(route.description)}`,
-    `canonical: ${JSON.stringify(`https://lanettix101.github.io/lanetting-web${route.path === '/' ? '/' : route.path}`)}`,
+    `canonical: ${JSON.stringify(`${SITE_URL}${route.path === '/' ? '/' : route.path}`)}`,
     `lang: ${JSON.stringify(route.lang)}`,
     '---',
   ].join('\n');
@@ -495,7 +496,7 @@ function llmsTxt(routes) {
   for (const route of routes) {
     const md = route.markdown;
     if (!md) continue;
-    const url = `https://lanettix101.github.io/lanetting-web/${md}`;
+    const url = `${SITE_URL}/${md}`;
     lines.push(`- [${route.title}](${url}): ${route.description}`);
   }
 
