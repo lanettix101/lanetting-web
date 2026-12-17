@@ -30,7 +30,7 @@
 <details>
   <summary><b>🔧 Bored? This is what that terminal is doing (TL;DR)</b></summary>
 
-  <p align="center">It’s a live-loop console (Ubuntu style) that keeps firing my real scripts and the commands you see in every section title of my landing — <code>sudo su</code>, <code>./Professional_Journey.sh</code>, <code>sudo get_services</code>, <code>display --profiles</code>, <code>connect --init</code>… all around my floating stack. No tricks, just SMIL + SVG.</p>
+  <p align="center">It’s a live-loop console (Ubuntu style) that keeps firing my real scripts and the commands you see in every section title of my landing — <code>sudo su</code>, <code>./Professional_Journey.sh</code>, <code>sudo get_services</code>, <code>display --profiles</code>, <code>connect --init</code>… all around my floating stack. This README asset is pure SMIL + SVG (the live hero on the site runs in React/Motion).</p>
 </details>
 
 <br/>
@@ -89,7 +89,7 @@ I don't sell "hours" — I sell **solutions that keep working while you sleep**.
 <a name="en-services"></a>
 ## Services — `sudo get_services`
 
-All the services from my [landing site](https://lanettix101.github.io/lanetting-web/), plus a few *(ahem…)* reasonable extra utilities that fit my stack. Click each one to unfold the details. ✅
+All the services from my [landing site](https://lanetting.vercel.app), plus a few *(ahem…)* reasonable extra utilities that fit my stack. Click each one to unfold the details. ✅
 
 <details>
   <summary><b>⚡ 1 · WordPress Speed Optimization (Core Web Vitals)</b> — <em>load in ~1.5s, score 90+</em></summary>
@@ -216,42 +216,76 @@ The icon soup floating in the header is **real usage**, not decoration. Here's w
 <a name="en-projects"></a>
 ## Projects — `projects --ls`
 
-Every repo in this workspace was a real problem that became a working product. Here's the tour:
+Selected projects turned into working products. The tour:
 
 <details>
   <summary><b>🌐 lanetting-web</b> — <em>this services board (React + Vite + Tailwind + Motion)</em></summary>
 
-  My bilingual landing/services site with a terminal-theme, EN/ES i18n, service detail pages and console-styled headings. Hosted on GitHub Pages and Vercel.
+  My bilingual landing/services site with a terminal-theme, EN/ES i18n, service detail pages and console-styled headings. Deployed on Vercel (production); the legacy GitHub Pages URL redirects there.
 
   **Stack:** React 19 · TypeScript · Vite · Tailwind v4 · Motion · React Router · Lucide
   › See this repo — you're reading its README right now 🙂
 </details>
 
 <details>
-  <summary><b>🖥️ TrafficSimPro</b> — <em>traffic analytics & SEO-report simulator</em></summary>
+  <summary><b>🔎 smart-leads-generator</b> — <em>intelligent lead finder (desktop)</em></summary>
 
-  An interactive simulator of Google Analytics-style dashboards: organic/paid/bot traffic, countries, devices, clicks/impressions/sessions, Core Web Vitals… great for demos, mockups and SEO proposals.
+  Desktop tool that discovers companies, extracts and validates public contact data (email and phone), and consolidates it into a local database with a human-curation UI organized by status.
 
-  **Stack:** React · TypeScript · Chart.js · Vite
+  **Stack:** Python · requests · BeautifulSoup4 · Playwright · PyInstaller
+</details>
+
+<details>
+  <summary><b>✒️ landing-con-k</b> — <em>branding & PR consultant portfolio</em></summary>
+
+  A bilingual portfolio landing for Verónika con K — branding/PR consultant — with service carousel, biographic timeline, WhatsApp CTA and full dark/light theming.
+
+  **Stack:** React · Vite · CSS
+  **🔗 Live:** [veronikaconk.me](https://veronikaconk.me/)
+</details>
+
+<details>
+  <summary><b>📥 link2media-bot</b> — <em>on-demand media downloader (Telegram)</em></summary>
+
+  Self-hosted Telegram bot that turns an Instagram or TikTok link into the original files (photos, carousels, videos) and delivers them to chat, with automatic compression when files exceed the 50 MB Bot API limit.
+
+  **Stack:** Python 3.12 · python-telegram-bot · instaloader · yt-dlp · httpx · Pillow · imageio-ffmpeg
+  **🔗 Sample:** [github.com/lanettix101/link2media-pybot](https://github.com/lanettix101/link2media-pybot)
+</details>
+
+<details>
+  <summary><b>📊 Traffic Analytics Simulator</b> — <em>traffic analytics & SEO-report simulator</em></summary>
+
+  An interactive generator of Google Analytics-style dashboards: organic/paid/bot traffic, countries, devices, clicks/impressions/sessions, with derived metrics and PDF export. Great for demos, mockups and SEO proposals.
+
+  **Stack:** React 19 · TypeScript · Chart.js · Vite
   **🔗 Sample:** [github.com/lanettix101/traffic-analytics-simulator](https://github.com/lanettix101/traffic-analytics-simulator)
 </details>
 
 <details>
-  <summary><b>💐 calculadora-creativa</b> — <em>pricing calculator for creative crafts → web + mobile</em></summary>
+  <summary><b>👁️ ai-visual-object-detection</b> — <em>AI vision: objects, shapes & distances</em></summary>
 
-  A tailored tool for a flower-crafts business: materials, per-flower parameters, extras, suggested sale price and image export. Built **twice**: as a web app (React + Tailwind + html2canvas) **and** as a native cross-platform app (Flutter → Android/iOS/Desktop).
+  Computer-vision platform that detects objects and people in live video, recognizes shapes and measures distances between elements, logging each event with context. Combines visual segmentation, multi-agent orchestration, Redis/PostgreSQL and a RAG assistant.
 
-  **Stack:** React 19 · Vite · Tailwind · html2canvas · **Flutter** · Dart · shared_preferences · share_plus
-  **🔗 Sample:** [github.com/lanettix101/creative-pricing-calculator](https://github.com/lanettix101/creative-pricing-calculator)
+  **Stack:** Computer Vision · LangGraph · GPT-4/Claude/Llama · FAISS/Pinecone · Redis · PostgreSQL · API Gateway
 </details>
 
 <details>
-  <summary><b>🔗 wp-tg-bridge</b> — <em>Telegram ⇄ WordPress bridge (bot in production)</em></summary>
+  <summary><b>🌿 therapy-booking-site</b> — <em>landing & booking (Alchemy with Mafy)</em></summary>
 
-  A Telegram bot that manages the whole content lifecycle of a WordPress site — publish, schedule, edit, delete, bulk media upload, SEO meta, reports and automatic notifications on new posts.
+  One-page landing with a native React calendar synced to Google Calendar, instant EN/ES switching, and a swappable cal.com embed option. No keys exposed on the client.
 
-  **Stack:** Python 3.12 · python-telegram-bot · httpx · WordPress REST API · JSON storage
-  **🔗 Sample:** [github.com/lanettix101/wordpress-telegram-bridge](https://github.com/lanettix101/wordpress-telegram-bridge)
+  **Stack:** React 19 · TypeScript · Vite 8 · Tailwind 4 · react-day-picker · jose · Google Calendar FreeBusy API
+  **🔗 Live:** [alchemywithmafy.com](https://www.alchemywithmafy.com/)
+</details>
+
+<details>
+  <summary><b>🗺️ catastro-app</b> — <em>topographic plan assistant</em></summary>
+
+  Web GIS app that converts UTM coordinates to WGS84, computes boundaries with bearing/distance, polygon metrics and street geocoding, and exports a full PDF report.
+
+  **Stack:** React 19 · TypeScript · Vite · Turf.js · proj4 · Leaflet · jsPDF · Tailwind CSS
+  **🔗 Live:** [catastro-app.vercel.app](https://catastro-app.vercel.app/)
 </details>
 
 <details>
@@ -264,20 +298,30 @@ Every repo in this workspace was a real problem that became a working product. H
 </details>
 
 <details>
-  <summary><b>🎡 prize-wheel-promo</b> — <em>fortune wheel for store promotions</em></summary>
+  <summary><b>🔗 wordpress-telegram-bridge</b> — <em>Telegram ⇄ WordPress bridge</em></summary>
 
-  An interactive giveaway wheel for shops: weighted prizes, editable segments, winner modal with confetti and a Caracas-time clock. Quick, pretty, done.
+  A Telegram bot that manages the whole content lifecycle of a WordPress site — publish, schedule, edit, delete, bulk media upload, SEO meta, reports and automatic notifications on new posts.
 
-  **Stack:** React · TypeScript · Vite · react-confetti
-  **🔗 Sample:** [github.com/lanettix101/prize-wheel-promo](https://github.com/lanettix101/prize-wheel-promo)
+  **Stack:** Python 3.12 · python-telegram-bot · httpx · WordPress REST API · JSON storage
+  **🔗 Sample:** [github.com/lanettix101/wordpress-telegram-bridge](https://github.com/lanettix101/wordpress-telegram-bridge)
 </details>
 
 <details>
-  <summary><b>✒️ landing-con-k</b> — <em>branding & PR consultant portfolio</em></summary>
+  <summary><b>🎡 prize-wheel-promo</b> — <em>fortune wheel for store promotions</em></summary>
 
-  A bilingual portfolio landing for Verónika con K — branding/PR consultant — with service carousel, biographic timeline, WhatsApp CTA and full dark/light theming.
+  An interactive giveaway wheel for shops: weighted prizes, editable segments, winner modal with confetti and a Caracas-time clock.
 
-  **Stack:** React · Vite · CSS
+  **Stack:** React · TypeScript · Vite · react-confetti
+  **🔗 Sample / Live:** [github.com/lanettix101/prize-wheel-promo](https://github.com/lanettix101/prize-wheel-promo) · [ruleta-tienda-wheat.vercel.app](https://ruleta-tienda-wheat.vercel.app/)
+</details>
+
+<details>
+  <summary><b>💐 creative-pricing-calculator</b> — <em>pricing calculator for creative crafts → web + mobile</em></summary>
+
+  A tailored tool for a flower-crafts business: materials, per-flower parameters, extras, suggested sale price and image export. Built as a web app (React) and as a native cross-platform app (Flutter → Android/iOS/Desktop).
+
+  **Stack:** React 19 · Vite · Tailwind · html2canvas · Flutter · Dart
+  **🔗 Sample / Live:** [github.com/lanettix101/creative-pricing-calculator](https://github.com/lanettix101/creative-pricing-calculator) · [creative-pricing-calculator.vercel.app](https://creative-pricing-calculator.vercel.app)
 </details>
 
 > ```bash
@@ -317,7 +361,7 @@ Every repo in this workspace was a real problem that became a working product. H
         </td>
         <td align="left">
           📸 <b>Instagram</b> → <a href="https://instagram.com/lanetting_">@lanetting_</a><br/>
-          💼 <b>LinkedIn</b> → <a href="https://www.linkedin.com/in/luis-lanetti/">in/luis-lanetti</a><br/>
+          💼 <b>LinkedIn</b> → <a href="https://www.linkedin.com/in/antonio-lanetti/">in/antonio-lanetti</a><br/>
           💼 <b>Upwork</b> → <a href="https://www.upwork.com/freelancers/~01eee7a32f933b7192">profile</a><br/>
           🧢 <b>Contra</b> → <a href="https://contra.com/luis_antonio_lanetti_kl77nmhr/services?r=luis_antonio_lanetti_kl77nmhr">profile</a><br/>
           ⚡ <b>Legiit</b> → <a href="https://legiit.com/lanetting">lanetting</a>
@@ -377,7 +421,7 @@ No vendo "horas" — vendo **soluciones que siguen trabajando mientras tú duerm
 <a name="es-servicios"></a>
 ## Servicios — `sudo get_services`
 
-Todos los servicios de mi [landing](https://lanettix101.github.io/lanetting-web/), más algunos *(ehem…)* extras accesibles que le quedan perfectos a mi stack. Haz clic en cada uno para desplegar el detalle. ✅
+Todos los servicios de mi [landing](https://lanetting.vercel.app), más algunos *(ehem…)* extras accesibles que le quedan perfectos a mi stack. Haz clic en cada uno para desplegar el detalle. ✅
 
 <details>
   <summary><b>⚡ 1 · Optimización de Velocidad en WordPress (Core Web Vitals)</b> — <em>carga en ~1.5s, puntuación 90+</em></summary>
@@ -504,42 +548,76 @@ La sopa de iconos que flota en el encabezado es **uso real**, no decoración. Es
 <a name="es-proyectos"></a>
 ## Proyectos — `projects --ls`
 
-Cada repo de este workspace fue un problema real que se convirtió en un producto funcionando. El recorrido:
+Proyectos seleccionados convertidos en productos funcionando. El recorrido:
 
 <details>
   <summary><b>🌐 lanetting-web</b> — <em>esta pizarra de servicios (React + Vite + Tailwind + Motion)</em></summary>
 
-  Mi landing/sitio de servicios bilingüe con tema de consola, i18n EN/ES, páginas de detalle de cada servicio y encabezados estilo terminal. Alojado en GitHub Pages y Vercel.
+  Mi landing/sitio de servicios bilingüe con tema de consola, i18n EN/ES, páginas de detalle de cada servicio y encabezados estilo terminal. Desplegado en Vercel (producción); la URL anterior de GitHub Pages redirige allí.
 
   **Stack:** React 19 · TypeScript · Vite · Tailwind v4 · Motion · React Router · Lucide
   › Mira este repo — estás leyendo su README ahora mismo 🙂
 </details>
 
 <details>
-  <summary><b>🖥️ TrafficSimPro</b> — <em>simulador de analytics de tráfico & reportes SEO</em></summary>
+  <summary><b>🔎 smart-leads-generator</b> — <em>buscador de leads inteligente (escritorio)</em></summary>
 
-  Un simulador interactivo de dashboards estilo Google Analytics: tráfico orgánico/pago/bots, países, dispositivos, clicks/impresiones/sesiones, Core Web Vitals… ideal para demos, maquetas y propuestas SEO.
+  Herramienta de escritorio que descubre empresas, extrae y valida datos de contacto públicos (email y teléfono) y los consolida en una base local con una interfaz de curación humana organizada por estados.
 
-  **Stack:** React · TypeScript · Chart.js · Vite
+  **Stack:** Python · requests · BeautifulSoup4 · Playwright · PyInstaller
+</details>
+
+<details>
+  <summary><b>✒️ landing-con-k</b> — <em>portafolio para consultora de branding & RRPP</em></summary>
+
+  Un landing-portafolio bilingüe para Verónika con K — consultora de branding/PR — con carrusel de servicios, línea de tiempo biográfica, CTA de WhatsApp y theming oscuro/claro completo.
+
+  **Stack:** React · Vite · CSS
+  **🔗 En vivo:** [veronikaconk.me](https://veronikaconk.me/)
+</details>
+
+<details>
+  <summary><b>📥 link2media-bot</b> — <em>descargador multimedia bajo demanda (Telegram)</em></summary>
+
+  Bot de Telegram autoalojado que convierte un enlace de Instagram o TikTok en los archivos originales (fotos, carruseles, videos) y los entrega en el chat, con compresión automática cuando superan el límite de 50 MB de la Bot API.
+
+  **Stack:** Python 3.12 · python-telegram-bot · instaloader · yt-dlp · httpx · Pillow · imageio-ffmpeg
+  **🔗 Sample:** [github.com/lanettix101/link2media-pybot](https://github.com/lanettix101/link2media-pybot)
+</details>
+
+<details>
+  <summary><b>📊 Traffic Analytics Simulator</b> — <em>simulador de analytics de tráfico & reportes SEO</em></summary>
+
+  Generador interactivo de dashboards estilo Google Analytics: tráfico orgánico/pago/bots, países, dispositivos, clicks/impresiones/sesiones, con métricas derivadas y exportación a PDF. Ideal para demos, maquetas y propuestas SEO.
+
+  **Stack:** React 19 · TypeScript · Chart.js · Vite
   **🔗 Sample:** [github.com/lanettix101/traffic-analytics-simulator](https://github.com/lanettix101/traffic-analytics-simulator)
 </details>
 
 <details>
-  <summary><b>💐 creative-pricing-calculator</b> — <em>calculadora de precios para artesanías → web + móvil</em></summary>
+  <summary><b>👁️ ai-visual-object-detection</b> — <em>visión por IA: objetos, formas y distancias</em></summary>
 
-  Una herramienta a medida para un negocio de flores y manualidades: materiales, parámetros por flor, extras, precio sugerido de venta y exportación de imagen. Construida **dos veces**: como app web (React + Tailwind + html2canvas) **y** como app nativa multiplataforma (Flutter → Android/iOS/Desktop).
+  Plataforma de visión por computadora que detecta objetos y personas en video en vivo, reconoce formas y mide distancias, registrando cada evento con contexto. Combina segmentación visual, orquestación multi-agente, Redis/PostgreSQL y un asistente RAG.
 
-  **Stack:** React 19 · Vite · Tailwind · html2canvas · **Flutter** · Dart · shared_preferences · share_plus
-  **🔗 Sample:** [github.com/lanettix101/creative-pricing-calculator](https://github.com/lanettix101/creative-pricing-calculator)
+  **Stack:** Computer Vision · LangGraph · GPT-4/Claude/Llama · FAISS/Pinecone · Redis · PostgreSQL · API Gateway
 </details>
 
 <details>
-  <summary><b>🔗 wp-tg-bridge</b> — <em>puente Telegram ⇄ WordPress (bot en producción)</em></summary>
+  <summary><b>🌿 therapy-booking-site</b> — <em>landing & reservas (Alchemy with Mafy)</em></summary>
 
-  Un bot de Telegram que administra todo el ciclo de vida del contenido en un sitio WordPress — publicar, programar, editar, eliminar, carga masiva de medios, meta SEO, reportes y notificaciones automáticas de publicaciones nuevas.
+  Landing de una página con calendario nativo en React sincronizado con Google Calendar, cambio de idioma EN/ES inmediato y opción de embed de cal.com. Sin claves expuestas en el cliente.
 
-  **Stack:** Python 3.12 · python-telegram-bot · httpx · WordPress REST API · almacenamiento JSON
-  **🔗 Sample:** [github.com/lanettix101/wordpress-telegram-bridge](https://github.com/lanettix101/wordpress-telegram-bridge)
+  **Stack:** React 19 · TypeScript · Vite 8 · Tailwind 4 · react-day-picker · jose · Google Calendar FreeBusy API
+  **🔗 En vivo:** [alchemywithmafy.com](https://www.alchemywithmafy.com/)
+</details>
+
+<details>
+  <summary><b>🗺️ catastro-app</b> — <em>asistente de planos topográficos</em></summary>
+
+  App SIG web que convierte coordenadas UTM a WGS84, calcula linderos con rumbo/distancia, métricas de polígono y geocodificación de calles, y exporta un informe completo en PDF.
+
+  **Stack:** React 19 · TypeScript · Vite · Turf.js · proj4 · Leaflet · jsPDF · Tailwind CSS
+  **🔗 En vivo:** [catastro-app.vercel.app](https://catastro-app.vercel.app/)
 </details>
 
 <details>
@@ -552,20 +630,30 @@ Cada repo de este workspace fue un problema real que se convirtió en un product
 </details>
 
 <details>
-  <summary><b>🎡 prize-wheel-promo</b> — <em>ruleta de la fortuna para promociones en tiendas</em></summary>
+  <summary><b>🔗 wordpress-telegram-bridge</b> — <em>puente Telegram ⇄ WordPress</em></summary>
 
-  Una ruleta interactiva para sorteos en tiendas: premios ponderados, segmentos editables, modal de ganador con confeti y reloj en hora de Caracas. Rápida, bonita, lista.
+  Un bot de Telegram que administra todo el ciclo de vida del contenido en un sitio WordPress — publicar, programar, editar, eliminar, carga masiva de medios, meta SEO, reportes y notificaciones automáticas de publicaciones nuevas.
 
-  **Stack:** React · TypeScript · Vite · react-confetti
-  **🔗 Sample:** [github.com/lanettix101/prize-wheel-promo](https://github.com/lanettix101/prize-wheel-promo)
+  **Stack:** Python 3.12 · python-telegram-bot · httpx · WordPress REST API · almacenamiento JSON
+  **🔗 Sample:** [github.com/lanettix101/wordpress-telegram-bridge](https://github.com/lanettix101/wordpress-telegram-bridge)
 </details>
 
 <details>
-  <summary><b>✒️ landing-con-k</b> — <em>portafolio para consultora de branding & RRPP</em></summary>
+  <summary><b>🎡 prize-wheel-promo</b> — <em>ruleta de la fortuna para promociones en tiendas</em></summary>
 
-  Un landing-portafolio bilingüe para Verónika con K — consultora de branding/PR — con carrusel de servicios, línea de tiempo biográfica, CTA de WhatsApp y theming oscuro/claro completo.
+  Una ruleta interactiva para sorteos en tiendas: premios ponderados, segmentos editables, modal de ganador con confeti y reloj en hora de Caracas.
 
-  **Stack:** React · Vite · CSS
+  **Stack:** React · TypeScript · Vite · react-confetti
+  **🔗 Sample / En vivo:** [github.com/lanettix101/prize-wheel-promo](https://github.com/lanettix101/prize-wheel-promo) · [ruleta-tienda-wheat.vercel.app](https://ruleta-tienda-wheat.vercel.app/)
+</details>
+
+<details>
+  <summary><b>💐 creative-pricing-calculator</b> — <em>calculadora de precios para artesanías → web + móvil</em></summary>
+
+  Una herramienta a medida para un negocio de flores y manualidades: materiales, parámetros por flor, extras, precio sugerido de venta y exportación de imagen. Construida como app web (React) y como app nativa multiplataforma (Flutter → Android/iOS/Desktop).
+
+  **Stack:** React 19 · Vite · Tailwind · html2canvas · Flutter · Dart
+  **🔗 Sample / En vivo:** [github.com/lanettix101/creative-pricing-calculator](https://github.com/lanettix101/creative-pricing-calculator) · [creative-pricing-calculator.vercel.app](https://creative-pricing-calculator.vercel.app)
 </details>
 
 > ```bash
@@ -605,7 +693,7 @@ Cada repo de este workspace fue un problema real que se convirtió en un product
         </td>
         <td align="left">
           📸 <b>Instagram</b> → <a href="https://instagram.com/lanetting_">@lanetting_</a><br/>
-          💼 <b>LinkedIn</b> → <a href="https://www.linkedin.com/in/luis-lanetti/">in/luis-lanetti</a><br/>
+          💼 <b>LinkedIn</b> → <a href="https://www.linkedin.com/in/antonio-lanetti/">in/antonio-lanetti</a><br/>
           💼 <b>Upwork</b> → <a href="https://www.upwork.com/freelancers/~01eee7a32f933b7192">perfil</a><br/>
           🧢 <b>Contra</b> → <a href="https://contra.com/luis_antonio_lanetti_kl77nmhr/services?r=luis_antonio_lanetti_kl77nmhr">perfil</a><br/>
           ⚡ <b>Legiit</b> → <a href="https://legiit.com/lanetting">lanetting</a>
