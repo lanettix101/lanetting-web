@@ -45,10 +45,10 @@ function redirectPage(path) {
 <title>Redirecting to lanetting.vercel.app</title>
 <link rel="canonical" href="${href}">
 <meta name="google-site-verification" content="${GSC_VERIFICATION}">
-<meta http-equiv="refresh" content="0; url=${href}">
 <script>
   location.replace(${JSON.stringify(target)} + location.search + location.hash);
 </script>
+<meta http-equiv="refresh" content="1; url=${href}">
 <style>
   body { font-family: system-ui, sans-serif; margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0f172a; color: #e5e7eb; }
   a { color: #4ade80; }
@@ -73,11 +73,22 @@ function notFoundPage() {
 <script>
   (() => {
     const base = ${JSON.stringify(OLD_BASE)};
-    let path = location.pathname.startsWith(base) ? location.pathname.slice(base.length) : location.pathname;
-    path = path.replace(/\\/index\\.html$/, '/').replace(/\\.html$/, '');
-    location.replace(${JSON.stringify(SITE_URL)} + (path || '/') + location.search + location.hash);
+    const site = ${JSON.stringify(SITE_URL)};
+    const known = ${JSON.stringify(unique)};
+    try {
+      let path = location.pathname;
+      if (path === base) path = '/';
+      else if (path.startsWith(base + '/')) path = path.slice(base.length);
+      path = path.replace(/\\/index\\.html$/, '/').replace(/\\.html$/, '');
+      path = path.replace(/\\/+$/, '') || '/';
+      const target = known.includes(path) ? path : '/';
+      location.replace(site + target + location.search + location.hash);
+    } catch {
+      location.replace(site + '/' + location.search + location.hash);
+    }
   })();
 </script>
+<meta http-equiv="refresh" content="1; url=${SITE_URL}/">
 <style>
   body { font-family: system-ui, sans-serif; margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0f172a; color: #e5e7eb; }
   a { color: #4ade80; }
