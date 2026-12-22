@@ -2,7 +2,7 @@
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { SITE_URL } from './site-config.mjs';
+import { SITE_URL, SITE_EMAIL } from './site-config.mjs';
 
 const DIST = join(process.cwd(), 'dist');
 const MANIFEST = join(DIST, 'seo-manifest.json');
@@ -500,7 +500,7 @@ function llmsTxt(routes) {
     lines.push(`- [${route.title}](${url}): ${route.description}`);
   }
 
-  lines.push('', '## Contact', '', '- Email: lanettix101@gmail.com', '- WhatsApp: https://wa.me/573103032400');
+  lines.push('', '## Contact', '', `- Email: ${SITE_EMAIL}`, '- WhatsApp: https://wa.me/573103032400');
   return `${lines.join('\n')}\n`;
 }
 

@@ -2,7 +2,7 @@
 
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { SITE_URL } from './site-config.mjs';
+import { SITE_URL, SITE_EMAIL } from './site-config.mjs';
 
 const DIST = join(process.cwd(), 'dist');
 const MANIFEST = join(DIST, 'seo-manifest.json');
@@ -45,7 +45,7 @@ for (const path of ['/privacy', '/terms']) {
   if (!/<h1[^>]*>/.test(html)) {
     failures.push(`${path} no contiene un H1 en el HTML prerenderizado`);
   }
-  if (!html.includes('lanettix101@gmail.com')) {
+  if (!html.includes(SITE_EMAIL)) {
     failures.push(`${path} no interpola el email de contactInfo`);
   }
   if (!html.includes(SITE_URL)) {

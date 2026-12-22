@@ -89,7 +89,7 @@ I don't sell "hours" — I sell **solutions that keep working while you sleep**.
 <a name="en-services"></a>
 ## Services — `sudo get_services`
 
-All the services from my [landing site](https://lanetting.vercel.app), plus a few *(ahem…)* reasonable extra utilities that fit my stack. Click each one to unfold the details. ✅
+All the services from my [landing site](https://lanetting.site), plus a few *(ahem…)* reasonable extra utilities that fit my stack. Click each one to unfold the details. ✅
 
 <details>
   <summary><b>⚡ 1 · WordPress Speed Optimization (Core Web Vitals)</b> — <em>load in ~1.5s, score 90+</em></summary>
@@ -354,7 +354,7 @@ Selected projects turned into working products. The tour:
     <tbody>
       <tr>
         <td align="left">
-          💌 <b>Email</b> → <a href="mailto:lanettix101@gmail.com">lanettix101@gmail.com</a><br/>
+          💌 <b>Email</b> → <a href="mailto:contacto@lanetting.site">contacto@lanetting.site</a><br/>
           📱 <b>WhatsApp</b> → <a href="https://wa.me/573103032400">wa.me/573103032400</a><br/>
           ✈️ <b>Telegram</b> → <a href="https://t.me/luiggilr">@luiggilr</a><br/>
           📅 <b>Book a call</b> → <a href="https://calendly.com/lanettix101/30min">calendly.com/lanettix101/30min</a>
@@ -421,7 +421,7 @@ No vendo "horas" — vendo **soluciones que siguen trabajando mientras tú duerm
 <a name="es-servicios"></a>
 ## Servicios — `sudo get_services`
 
-Todos los servicios de mi [landing](https://lanetting.vercel.app), más algunos *(ehem…)* extras accesibles que le quedan perfectos a mi stack. Haz clic en cada uno para desplegar el detalle. ✅
+Todos los servicios de mi [landing](https://lanetting.site), más algunos *(ehem…)* extras accesibles que le quedan perfectos a mi stack. Haz clic en cada uno para desplegar el detalle. ✅
 
 <details>
   <summary><b>⚡ 1 · Optimización de Velocidad en WordPress (Core Web Vitals)</b> — <em>carga en ~1.5s, puntuación 90+</em></summary>
@@ -686,7 +686,7 @@ Proyectos seleccionados convertidos en productos funcionando. El recorrido:
     <tbody>
       <tr>
         <td align="left">
-          💌 <b>Email</b> → <a href="mailto:lanettix101@gmail.com">lanettix101@gmail.com</a><br/>
+          💌 <b>Email</b> → <a href="mailto:contacto@lanetting.site">contacto@lanetting.site</a><br/>
           📱 <b>WhatsApp</b> → <a href="https://wa.me/573103032400">wa.me/573103032400</a><br/>
           ✈️ <b>Telegram</b> → <a href="https://t.me/luiggilr">@luiggilr</a><br/>
           📅 <b>Agenda una llamada</b> → <a href="https://calendly.com/lanettix101/30min">calendly.com/lanettix101/30min</a>

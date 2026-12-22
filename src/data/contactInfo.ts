@@ -7,7 +7,7 @@ export const contactInfo = {
   shortName: 'Luis Lanetti',
   country: 'Venezuela',
   countryCode: 'VE',
-  email: 'lanettix101@gmail.com',
+  email: site.email,
   phoneDisplay: '+57 310 303 2400',
   phoneE164: '573103032400',
   get whatsappUrl(): string {

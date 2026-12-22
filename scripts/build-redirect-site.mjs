@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path';
 import { SITE_URL } from './site-config.mjs';
 
 const OUT = 'redirect-dist';
+const SITE_HOST = new URL(SITE_URL).host;
 const OLD_BASE = '/lanetting-web';
 const OLD_SITE_URL = 'https://lanettix101.github.io/lanetting-web';
 const GSC_VERIFICATION = 'uk_aQtH7HwtmDmcbfwFCIufc7H8femUbMquUPA5XJxo';
@@ -42,7 +43,7 @@ function redirectPage(path) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Redirecting to lanetting.vercel.app</title>
+<title>Redirecting to ${SITE_HOST}</title>
 <link rel="canonical" href="${href}">
 <meta name="google-site-verification" content="${GSC_VERIFICATION}">
 <script>
@@ -67,7 +68,7 @@ function notFoundPage() {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Redirecting to lanetting.vercel.app</title>
+<title>Redirecting to ${SITE_HOST}</title>
 <meta name="robots" content="noindex">
 <meta name="google-site-verification" content="${GSC_VERIFICATION}">
 <script>

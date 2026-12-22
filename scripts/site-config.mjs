@@ -5,3 +5,4 @@ const config = JSON.parse(
 );
 
 export const SITE_URL = config.url;
+export const SITE_EMAIL = config.email;
