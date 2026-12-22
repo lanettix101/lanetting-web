@@ -30,16 +30,10 @@
   ],
   "redirects": [
     {
-<<<<<<< HEAD
-      "source": "/((?!robots\\.txt).*)",
-      "destination": "https://lanetting.site/$1",
-      "statusCode": 301
-=======
       "source": "/:path*",
       "has": [{ "type": "host", "value": "lanetting\\.vercel\\.app" }],
       "destination": "https://lanetting.site/:path*",
       "permanent": true
->>>>>>> f9de43e (fixing vercel.json)
     }
   ]
 }
