@@ -14,7 +14,6 @@ const LABEL_CHARS = 22;
 const DETAIL_CHARS = 28;
 const TAPER = 18;
 const DECISION_WIDTH_FACTOR = 0.68;
-const MIN_RENDER_W = 520;
 const MAX_RENDER_SCALE = 1.2;
 const MAX_DETAIL_LINES = 4;
 const ARROW = 7;
@@ -31,13 +30,13 @@ function arrowPoints(x: number, y: number, dir: ArrowDir): string {
 }
 
 const TONE_CLASS = {
-  neutral: 'stroke-brand-border',
+  neutral: 'stroke-brand-text/65',
   positive: 'stroke-brand-primary',
   muted: 'stroke-brand-accent',
 } as const;
 
 const HEAD_FILL = {
-  neutral: 'fill-brand-border',
+  neutral: 'fill-brand-text/65',
   positive: 'fill-brand-primary',
   muted: 'fill-brand-accent',
 } as const;
@@ -222,7 +221,7 @@ export default function PortfolioWorkflow({
     baseVbH,
     ...builtEdges.map((item) => item?.geometry.bottomExtent ?? 0),
   );
-  const minW = Math.max(MIN_RENDER_W, vbW);
+  const minW = vbW;
   const maxW = Math.max(minW, Math.round(vbW * MAX_RENDER_SCALE));
 
   return (
