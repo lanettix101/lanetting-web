@@ -191,7 +191,7 @@ export default function FeaturedProjectsCarousel({ language, ariaLabel }: Featur
             <AnimatePresence initial={false}>
               <motion.div
                 key={project.slug}
-                initial={false}
+                initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: FADE_S }}
