@@ -128,6 +128,12 @@ function checkDeclaredAnalytics() {
   if (!indexHtml.includes(CLOUDFLARE_BEACON_TOKEN)) {
     failures.push('dist/index.html: missing declared Cloudflare Web Analytics token.');
   }
+  const headEnd = indexHtml.indexOf('</head>');
+  const moduleScript = indexHtml.indexOf('<script type="module"');
+  const beaconIndex = indexHtml.indexOf(CLOUDFLARE_BEACON_URL);
+  if (headEnd < 0 || moduleScript < 0 || beaconIndex < 0 || beaconIndex < headEnd || beaconIndex < moduleScript) {
+    failures.push('dist/index.html: Cloudflare Web Analytics beacon must load after the module script and </head> so a slow beacon never blocks hydration.');
+  }
 
   if (existsSync(privacyPath)) {
     const privacyHtml = readFileSync(privacyPath, 'utf8');
