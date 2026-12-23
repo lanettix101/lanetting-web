@@ -236,32 +236,9 @@
             }
         }
     </style>
-    <script>
-        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    </script>
-    <script defer src="/_vercel/insights/script.js"></script>
-    <script>
-        document.addEventListener('click', function (event) {
-            var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
-            if (!link || !window.va) return;
-            var declared = link.getAttribute('data-va-event');
-            if (declared) {
-                var data = {};
-                var source = link.getAttribute('data-va-source');
-                if (source) data.source = source;
-                window.va('event', { name: declared, data: data });
-                return;
-            }
-            var href = link.getAttribute('href') || '';
-            if (href.indexOf('mailto:') === 0) {
-                window.va('event', { name: 'contact_email_click', data: { source: 'landing_mail' } });
-            } else if (href.indexOf('https://wa.me') === 0 || href.indexOf('https://api.whatsapp.com') === 0) {
-                window.va('event', { name: 'contact_whatsapp_click', data: { source: 'landing_mail' } });
-            } else if (href.indexOf('https://calendly.com') === 0) {
-                window.va('event', { name: 'booking_click', data: { source: 'landing_mail' } });
-            }
-        });
-    </script>
+    <!-- Cloudflare Pages Analytics -->
+    <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1f4643b316fc4e7181a5cfd181ad52ca"}'></script>
+    <!-- Cloudflare Pages Analytics -->
 </head>
 
 <body style="margin:0;padding:0;background-color:#F8F1F1;">

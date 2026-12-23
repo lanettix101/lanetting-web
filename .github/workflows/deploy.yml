@@ -1,4 +1,4 @@
-name: Redirect GitHub Pages to Vercel
+name: Redirect GitHub Pages to canonical site
 
 on:
   push:

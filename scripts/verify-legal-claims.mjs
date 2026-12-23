@@ -62,8 +62,11 @@ for (const path of ['/privacy', '/terms']) {
     if (!html.includes('Google Analytics')) {
       failures.push(`${path} no divulga Google Analytics`);
     }
-    if (!html.includes('Vercel Web Analytics')) {
-      failures.push(`${path} no divulga Vercel Web Analytics`);
+    if (!html.includes('Cloudflare Web Analytics')) {
+      failures.push(`${path} no divulga Cloudflare Web Analytics`);
+    }
+    if (html.includes('Vercel Web Analytics')) {
+      failures.push(`${path} sigue divulgando Vercel Web Analytics tras la migracion`);
     }
     if (!/(cookieless|sin cookies|Consent Mode)/i.test(html)) {
       failures.push(`${path} no describe la analítica como cookieless / Consent Mode`);

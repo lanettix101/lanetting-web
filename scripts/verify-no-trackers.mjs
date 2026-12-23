@@ -11,7 +11,8 @@ const DECLARED_ANALYTICS_IDS = [
 
 const GTM_SCRIPT_URL = 'https://www.googletagmanager.com/gtm.js?id=GTM-WPS5B4T4';
 
-const DECLARED_VERCEL_ANALYTICS = '/_vercel/insights/script.js';
+const CLOUDFLARE_BEACON_URL = 'https://static.cloudflareinsights.com/beacon.min.js';
+const CLOUDFLARE_BEACON_TOKEN = '1f4643b316fc4e7181a5cfd181ad52ca';
 
 const DECLARED_CONSENT =
   /<script>\s*window\.dataLayer = window\.dataLayer \|\| \[\];[\s\S]*?gtag\('js', new Date\(\)\);\s*<\/script>/;
@@ -57,6 +58,7 @@ const BANNED_SIGNATURES = [
   ['use.typekit.net', 'Adobe Fonts'],
 
   ['sentry.io', 'Sentry'],
+  ['/_vercel/insights', 'Vercel Analytics endpoint'],
 ];
 
 const SUBRESOURCE_TAGS =
@@ -120,6 +122,13 @@ function checkDeclaredAnalytics() {
     failures.push("dist/index.html: analytics_storage is 'granted' — expected 'denied' by default.");
   }
 
+  if (!indexHtml.includes(CLOUDFLARE_BEACON_URL)) {
+    failures.push(`dist/index.html: missing declared Cloudflare Web Analytics beacon ${CLOUDFLARE_BEACON_URL}.`);
+  }
+  if (!indexHtml.includes(CLOUDFLARE_BEACON_TOKEN)) {
+    failures.push('dist/index.html: missing declared Cloudflare Web Analytics token.');
+  }
+
   if (existsSync(privacyPath)) {
     const privacyHtml = readFileSync(privacyPath, 'utf8');
     for (const id of DECLARED_ANALYTICS_IDS) {
@@ -130,8 +139,11 @@ function checkDeclaredAnalytics() {
     if (!privacyHtml.includes('Google Analytics')) {
       failures.push('dist/privacy.html: does not disclose Google Analytics.');
     }
-    if (!privacyHtml.includes('Vercel Web Analytics')) {
-      failures.push('dist/privacy.html: does not disclose Vercel Web Analytics.');
+    if (!privacyHtml.includes('Cloudflare Web Analytics')) {
+      failures.push('dist/privacy.html: does not disclose Cloudflare Web Analytics.');
+    }
+    if (privacyHtml.includes('Vercel Web Analytics')) {
+      failures.push('dist/privacy.html: still discloses removed Vercel Web Analytics.');
     }
     if (!/(cookieless|sin cookies|Consent Mode)/i.test(privacyHtml)) {
       failures.push('dist/privacy.html: does not describe cookieless analytics / Consent Mode.');
@@ -145,22 +157,12 @@ function checkDeclaredAnalytics() {
     failures.push('dist/landing-mail/index.html is missing — cannot verify the landing-mail analytics.');
   } else {
     const landingMailHtml = readFileSync(landingMailPath, 'utf8');
-    if (!landingMailHtml.includes(DECLARED_VERCEL_ANALYTICS)) {
-      failures.push(`dist/landing-mail/index.html: missing declared Vercel analytics script ${DECLARED_VERCEL_ANALYTICS}.`);
+    if (!landingMailHtml.includes(CLOUDFLARE_BEACON_URL)) {
+      failures.push(`dist/landing-mail/index.html: missing declared Cloudflare Web Analytics beacon ${CLOUDFLARE_BEACON_URL}.`);
     }
-  }
-
-  const assetsDir = join(DIST, 'assets');
-  const bundles = existsSync(assetsDir)
-    ? readdirSync(assetsDir).filter((file) => extname(file) === '.js')
-    : [];
-  const bundleDeclaresVercel = bundles.some((file) =>
-    readFileSync(join(assetsDir, file), 'utf8').includes(DECLARED_VERCEL_ANALYTICS)
-  );
-  if (!bundleDeclaresVercel) {
-    failures.push(
-      `dist/assets: no built bundle references ${DECLARED_VERCEL_ANALYTICS} — the React analytics component is not wired.`
-    );
+    if (!landingMailHtml.includes(CLOUDFLARE_BEACON_TOKEN)) {
+      failures.push('dist/landing-mail/index.html: missing declared Cloudflare Web Analytics token.');
+    }
   }
 }
 
@@ -174,7 +176,7 @@ function checkIndexHtml() {
 
   const inspect = (url) => {
     if (!url || /^(data:|blob:|#|\/|\.{1,2}\/)/i.test(url)) return;
-    if (url === GTM_SCRIPT_URL) return;
+    if (url === GTM_SCRIPT_URL || url === CLOUDFLARE_BEACON_URL) return;
     if (/^https?:\/\//i.test(url) && !url.startsWith(SITE_ORIGIN)) {
       failures.push(`non-same-origin subresource in index.html: ${url}`);
     }
@@ -209,8 +211,8 @@ function main() {
     console.error(`\n  PRIVACY CHECK FAILED — ${failures.length} problem(s):\n`);
     for (const f of failures) console.error(`    - ${f}`);
     console.error(
-      '  Only the declared Google and Vercel analytics may appear in the build' +
-        ' (GTM-WPS5B4T4, G-JNBB273KL6, /_vercel/insights/script.js). Any other tracker,' +
+      '  Only the declared Google and Cloudflare analytics may appear in the build' +
+        ' (GTM-WPS5B4T4, G-JNBB273KL6, Cloudflare Web Analytics beacon). Any other tracker,' +
         ' client-side storage or external subresource must be removed or explicitly' +
         ' declared here and in src/content/legal.ts.'
     );

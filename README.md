@@ -221,7 +221,7 @@ Selected projects turned into working products. The tour:
 <details>
   <summary><b>🌐 lanetting-web</b> — <em>this services board (React + Vite + Tailwind + Motion)</em></summary>
 
-  My bilingual landing/services site with a terminal-theme, EN/ES i18n, service detail pages and console-styled headings. Deployed on Vercel (production); the legacy GitHub Pages URL redirects there.
+  My bilingual landing/services site with a terminal-theme, EN/ES i18n, service detail pages and console-styled headings. Deployed on Cloudflare Pages (production at [lanetting.site](https://lanetting.site)); the legacy GitHub Pages and Vercel URLs redirect there.
 
   **Stack:** React 19 · TypeScript · Vite · Tailwind v4 · Motion · React Router · Lucide
   › See this repo — you're reading its README right now 🙂
@@ -553,7 +553,7 @@ Proyectos seleccionados convertidos en productos funcionando. El recorrido:
 <details>
   <summary><b>🌐 lanetting-web</b> — <em>esta pizarra de servicios (React + Vite + Tailwind + Motion)</em></summary>
 
-  Mi landing/sitio de servicios bilingüe con tema de consola, i18n EN/ES, páginas de detalle de cada servicio y encabezados estilo terminal. Desplegado en Vercel (producción); la URL anterior de GitHub Pages redirige allí.
+  Mi landing/sitio de servicios bilingüe con tema de consola, i18n EN/ES, páginas de detalle de cada servicio y encabezados estilo terminal. Desplegado en Cloudflare Pages (producción en [lanetting.site](https://lanetting.site)); las URLs anteriores de GitHub Pages y Vercel redirigen allí.
 
   **Stack:** React 19 · TypeScript · Vite · Tailwind v4 · Motion · React Router · Lucide
   › Mira este repo — estás leyendo su README ahora mismo 🙂

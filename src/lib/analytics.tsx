@@ -1,8 +1,4 @@
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
-import { Analytics, track, type BeforeSend } from '@vercel/analytics/react';
-import { getProjectBySlug } from '../data/projectRelations';
-import { servicesData } from '../data/servicesData';
 
 type AnalyticsValue = string | number | boolean | null | undefined;
 
@@ -38,62 +34,10 @@ export type AnalyticsEventName =
 export type AnalyticsProperties = Record<string, AnalyticsValue>;
 
 export function trackEvent(name: AnalyticsEventName, properties?: AnalyticsProperties): void {
-  track(name, properties);
-  if (typeof window !== 'undefined') {
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: name, ...(properties ?? {}) });
-  }
+  if (typeof window === 'undefined') return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: name, ...(properties ?? {}) });
 }
-
-function normalizePath(pathname: string): string {
-  if (pathname.length <= 1) return pathname;
-
-  const trimmed = pathname.replace(/\/+$/, '');
-  return trimmed || '/';
-}
-
-function analyticsRoute(pathname: string): string {
-  const path = normalizePath(pathname);
-
-  if (path === '/' || path === '/portfolio' || path === '/privacy' || path === '/terms') {
-    return path;
-  }
-
-  const projectMatch = path.match(/^\/portfolio\/([^/]+)$/);
-  if (projectMatch) {
-    let slug = projectMatch[1];
-    try {
-      slug = decodeURIComponent(slug);
-    } catch {
-    }
-    return getProjectBySlug(slug) ? '/portfolio/[slug]' : '/404';
-  }
-
-  const serviceMatch = path.match(/^\/service\/([^/]+)$/);
-  if (serviceMatch) {
-    let id = serviceMatch[1];
-    try {
-      id = decodeURIComponent(id);
-    } catch {
-    }
-    return servicesData.some((service) => service.slug === id || String(service.id) === id)
-      ? '/service/[id]'
-      : '/404';
-  }
-
-  return '/404';
-}
-
-const redactUrl: BeforeSend = (event) => {
-  try {
-    const url = new URL(event.url, window.location.origin);
-    url.search = '';
-    url.hash = '';
-    return { ...event, url: url.toString() };
-  } catch {
-    return event;
-  }
-};
 
 function dataProperties(anchor: HTMLAnchorElement): AnalyticsProperties {
   const properties: AnalyticsProperties = {};
@@ -194,9 +138,6 @@ function useLinkTracking(): void {
 }
 
 export default function SiteAnalytics() {
-  const { pathname } = useLocation();
-
   useLinkTracking();
-
-  return <Analytics route={analyticsRoute(pathname)} path={pathname} beforeSend={redactUrl} />;
+  return null;
 }
