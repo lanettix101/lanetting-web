@@ -12,7 +12,7 @@ const DECLARED_ANALYTICS_IDS = [
 const GTM_SCRIPT_URL = 'https://www.googletagmanager.com/gtm.js?id=GTM-WPS5B4T4';
 
 const CLOUDFLARE_BEACON_URL = 'https://static.cloudflareinsights.com/beacon.min.js';
-const CLOUDFLARE_BEACON_TOKEN = '1f4643b316fc4e7181a5cfd181ad52ca';
+const CLOUDFLARE_BEACON_TOKEN = 'fac36d4e95f745dc85fc258e0f105101';
 
 const DECLARED_CONSENT =
   /<script>\s*window\.dataLayer = window\.dataLayer \|\| \[\];[\s\S]*?gtag\('js', new Date\(\)\);\s*<\/script>/;
