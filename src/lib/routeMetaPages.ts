@@ -3,8 +3,24 @@ import { projectSEO } from '../data/seoData';
 import { servicesData } from '../data/servicesData';
 import { portfolioData } from '../data/portfolioData';
 import { legal } from '../content/legal';
+import { cvData } from '../data/cvData';
 import { translations } from '../i18n/translations';
 import type { DocumentMeta } from './seo';
+
+export function cvMeta(path: string, lang: Lang): DocumentMeta {
+  return {
+    title: lang === 'es' ? 'Currículum Vitae | Luis Lanetti' : 'Curriculum Vitae | Luis Lanetti',
+    metaDescription:
+      lang === 'es'
+        ? `Currículum vitae de ${cvData.name}, ${cvData.headline.es.toLowerCase()}.`
+        : `Curriculum vitae of ${cvData.name}, ${cvData.headline.en}.`,
+    path,
+    lang,
+    noindex: true,
+    nofollow: true,
+    kind: 'page',
+  };
+}
 
 export function privacyMeta(lang: Lang): DocumentMeta {
   const doc = legal.privacy;

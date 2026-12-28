@@ -16,6 +16,7 @@ export interface DocumentMeta {
   lang?: Lang;
   keywords?: string;
   noindex?: boolean;
+  nofollow?: boolean;
   ogImage?: string;
   ogImageWidth?: number;
   ogImageHeight?: number;
@@ -230,7 +231,10 @@ export function resolveDocumentMeta(meta: DocumentMeta): ResolvedMetadata {
     title: fullTitle,
     description: meta.metaDescription.trim(),
     canonical,
-    robots: meta.noindex ? 'noindex, follow' : 'index, follow',
+    robots: [
+      meta.noindex ? 'noindex' : 'index',
+      meta.nofollow ? 'nofollow' : 'follow',
+    ].join(', '),
     keywords: meta.keywords,
     lang,
     locale: lang === 'es' ? 'es_VE' : 'en_US',

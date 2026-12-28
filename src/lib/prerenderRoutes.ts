@@ -9,7 +9,7 @@ import {
   portfolioMeta,
   type PrerenderRoute,
 } from './routeMeta';
-import { privacyMeta, projectMeta, serviceMeta, termsMeta } from './routeMetaPages';
+import { cvMeta, privacyMeta, projectMeta, serviceMeta, termsMeta } from './routeMetaPages';
 
 export function getPrerenderRoutes(): PrerenderRoute[] {
   const lang: Lang = 'en';
@@ -19,6 +19,8 @@ export function getPrerenderRoutes(): PrerenderRoute[] {
     portfolioMeta(lang),
     privacyMeta(lang),
     termsMeta(lang),
+    cvMeta('/cv', lang),
+    cvMeta('/profile', lang),
     ...servicesData.map((service) => serviceMeta(service.slug, lang)!),
     ...portfolioData.map((project) => projectMeta(project.slug, lang)!),
   ];
@@ -26,7 +28,7 @@ export function getPrerenderRoutes(): PrerenderRoute[] {
   return routes.map((documentMeta) => ({
     path: documentMeta.path,
     htmlFile: htmlFileFor(documentMeta.path),
-    markdownFile: markdownFileFor(documentMeta.path),
+    markdownFile: documentMeta.noindex ? undefined : markdownFileFor(documentMeta.path),
     documentMeta,
   }));
 }

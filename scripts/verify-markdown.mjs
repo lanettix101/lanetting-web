@@ -82,7 +82,7 @@ if (!existsSync(llmsPath)) {
     if (!llms.includes(url)) failures.push(`llms.txt no enlaza ${route.markdown}`);
   }
 
-  const notFound = manifest.routes.find((route) => route.noindex);
+  const notFound = manifest.routes.find((route) => route.html === '404.html');
   if (notFound) {
     const leaked = notFound.markdown && llms.includes(`${SITE_URL}/${notFound.markdown}`);
     if (leaked) failures.push('llms.txt enlaza la pagina noindex de 404');

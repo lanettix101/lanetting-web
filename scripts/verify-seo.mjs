@@ -97,11 +97,11 @@ for (const route of indexable) {
   }
 }
 
-if (noindex.length !== 1) {
-  fail(`se esperaba exactamente una ruta noindex (404) y hay ${noindex.length}`);
+const notFoundRoute = noindex.find((route) => route.html === '404.html');
+if (!notFoundRoute) {
+  fail('el manifiesto no incluye la pagina 404 noindex');
 } else {
-  const route = noindex[0];
-  const html = readHtml(route.html);
+  const html = readHtml(notFoundRoute.html);
   if (html) {
     const robots = attr(html, /<meta name="robots" content="([^"]*)"/);
     const canonical = attr(html, /<link rel="canonical" href="([^"]*)"/);
@@ -110,6 +110,42 @@ if (noindex.length !== 1) {
     const title = attr(html, /<title>([\s\S]*?)<\/title>/);
     if (!title) fail('404.html no tiene <title>');
     pass('404.html es una pagina propia, noindex y con canonical /404');
+  }
+}
+
+const HIDDEN_ROUTES = ['/cv', '/profile'];
+
+for (const hiddenPath of HIDDEN_ROUTES) {
+  const route = noindex.find((candidate) => candidate.path === hiddenPath);
+  if (!route) {
+    fail(`falta la ruta noindex ${hiddenPath} en el manifiesto`);
+    continue;
+  }
+  const html = readHtml(route.html);
+  if (!html) continue;
+  const robots = attr(html, /<meta name="robots" content="([^"]*)"/);
+  const canonical = attr(html, /<link rel="canonical" href="([^"]*)"/);
+  const title = attr(html, /<title>([\s\S]*?)<\/title>/);
+  if (robots !== 'noindex, nofollow') {
+    fail(`${hiddenPath} debe declarar noindex, nofollow (declara "${robots}")`);
+  }
+  if (canonical !== `${SITE_URL}${hiddenPath}`) {
+    fail(`${hiddenPath} canonical ${canonical} != ${SITE_URL}${hiddenPath}`);
+  }
+  if (!title) fail(`${hiddenPath} no tiene <title>`);
+  if (/<script type="application\/ld\+json">/.test(html)) {
+    fail(`${hiddenPath} no debe publicar JSON-LD`);
+  }
+  pass(`${hiddenPath} es una pagina noindex, nofollow sin JSON-LD`);
+}
+
+for (const route of indexable) {
+  const html = readHtml(route.html);
+  if (!html) continue;
+  for (const hiddenPath of HIDDEN_ROUTES) {
+    if (html.includes(`href="${hiddenPath}"`) || html.includes(`href="${hiddenPath}/"`)) {
+      fail(`${route.path} enlaza la ruta oculta ${hiddenPath}`);
+    }
   }
 }
 

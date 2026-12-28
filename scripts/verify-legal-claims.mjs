@@ -16,7 +16,7 @@ if (!existsSync(MANIFEST)) {
 
 const manifest = JSON.parse(readFileSync(MANIFEST, 'utf8'));
 const indexable = manifest.routes.filter((route) => !route.noindex);
-const notFound = manifest.routes.find((route) => route.noindex);
+const notFound = manifest.routes.find((route) => route.html === '404.html');
 
 function htmlOf(route) {
   const file = join(DIST, route.html);

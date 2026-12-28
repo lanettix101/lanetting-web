@@ -8,6 +8,7 @@ import { PortfolioRoute, ProjectDetailRoute } from './lib/portfolioRoutes';
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
+const Cv = lazy(() => import('./pages/Cv'));
 
 function RouteFallback() {
   return <div className="min-h-[100svh]" aria-busy="true" />;
@@ -26,6 +27,8 @@ export default function AppRoutes() {
           <Route path="/portfolio/:slug" element={<ProjectDetailRoute />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
+          <Route path="/cv" element={<Cv />} />
+          <Route path="/profile" element={<Cv />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
