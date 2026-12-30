@@ -5,7 +5,6 @@ import { SITE_URL } from './site-config.mjs';
 const ROOT = resolve(process.cwd(), 'dist');
 const MANIFEST = resolve(ROOT, 'seo-manifest.json');
 const SITEMAP_XML = resolve(process.cwd(), 'public', 'sitemap.xml');
-const STATIC_SITEMAP_PATHS = new Set(['/landing-mail']);
 
 let failed = false;
 
@@ -159,7 +158,6 @@ for (const url of urls) {
 pass(`sitemap.xml tiene ${urls.length} URLs unicas`);
 
 const expectedUrls = new Set(indexable.map((route) => `${SITE_URL}${route.path === '/' ? '/' : route.path}`));
-for (const path of STATIC_SITEMAP_PATHS) expectedUrls.add(`${SITE_URL}${path}`);
 
 for (const url of expectedUrls) {
   if (!seen.has(url)) fail(`sitemap.xml no incluye ${url}`);

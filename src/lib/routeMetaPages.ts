@@ -66,6 +66,7 @@ export function serviceMeta(slug: string, lang: Lang): DocumentMeta | undefined 
     metaDescription: description,
     path: `/service/${service.slug}`,
     lang,
+    noindex: true,
     kind: 'service',
     subject: { name: title, description },
     breadcrumbs: [
